@@ -550,6 +550,7 @@ document.querySelectorAll("#nav button").forEach(b => b.onclick = () => setTab(b
 function render() {
   const on = !!me;
   $("landing").hidden = on; $("studio").hidden = !on; $("nav").hidden = !on;
+  document.querySelector("nav.pub").style.display = on ? "none" : "";
   $("guest").hidden = on; $("user").hidden = !on; $("spacer").hidden = on;
   if (on) { $("uphone").textContent = me.phone; updateUsage(); updateCount(); setTab(tab); }
 }
