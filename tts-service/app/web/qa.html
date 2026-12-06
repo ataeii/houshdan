@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI Text to Speech | Qatar AI Institute</title>
+<meta name="description" content="Free AI text to speech in English from Qatar AI Institute. Sign in with Google, type up to 300 characters, pick a voice, then listen or download the audio.">
+<link rel="canonical" href="https://tts.ai2qatar.com/">
+
+<meta property="og:title" content="Free AI Text to Speech | Qatar AI Institute">
+<meta property="og:description" content="Free English text to speech. Sign in with Google.">
+<meta property="og:url" content="https://tts.ai2qatar.com/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Text to Speech","url":"https://tts.ai2qatar.com/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"Qatar AI Institute","url":"https://ai2qatar.com/"}}</script>
+<style>
+:root{--bg:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--card:#f8fafc;--brand:#4338ca;--brand-ink:#fff;--err:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--ink:#e2e8f0;--muted:#94a3b8;--line:#1e293b;--card:#111933;--brand:#818cf8;--brand-ink:#0b1020;--err:#fca5a5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+header a{color:var(--ink);text-decoration:none;font-weight:700}header a.back{font-weight:500;color:var(--muted);font-size:14px}
+h1{font-size:2rem;line-height:1.2;margin:40px 0 8px}p.lead{color:var(--muted);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+textarea,select{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+textarea{min-height:140px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media (max-width:560px){.row{grid-template-columns:1fr}}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:6px}
+.meta a{color:var(--muted)}
+button{font:inherit;font-weight:600;background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:10px 20px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+#out{margin-top:20px}#out audio{width:100%}#out a{font-size:14px}
+#err,#gerr{color:var(--err);margin-top:12px;min-height:1.4em}
+.fine{color:var(--muted);font-size:14px;margin:28px 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:20px 0;margin-top:40px}footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="https://ai2qatar.com/">Qatar AI Institute</a><span><a class="back" href="https://ai2qatar.com/en/courses">Our courses →</a></span></div></header>
+<main class="wrap">
+  <h1>Free AI text to speech</h1>
+  <p class="lead">Sign in with your Google account (free), then type some English text, pick a voice, and listen or download the audio.</p>
+
+  <div id="gate" class="card" hidden>
+    <p style="margin-top:0"><b>Sign in to use the tool.</b> It is free; the sign-in only helps us prevent abuse.</p>
+    <div id="gbtn"></div>
+    <div id="gerr" role="alert"></div>
+  </div>
+
+  <div id="who" class="meta" hidden style="margin:0 0 8px"><span id="whoName"></span><a href="#" id="logout">Sign out</a></div>
+
+  <form id="f" class="card" hidden>
+    <label for="text">Your text</label>
+    <textarea id="text" maxlength="300">Welcome to Qatar AI Institute. Learn artificial intelligence with live online classes.</textarea>
+    <div class="meta"><span>Up to 300 characters</span><span id="count">0 / 300</span></div>
+    <div class="row">
+      <div><label for="voice">Voice</label><select id="voice"></select></div>
+      <div><label for="speed">Speed: <span id="sv">1.0×</span></label><input id="speed" type="range" min="0.7" max="1.3" step="0.1" value="1" style="width:100%"></div>
+    </div>
+    <div style="margin-top:20px"><button id="go" type="submit">Generate audio</button></div>
+    <div id="err" role="alert"></div>
+    <div id="out" hidden><audio id="player" controls></audio><div><a id="dl" download="speech.mp3">Download MP3</a></div></div>
+  </form>
+
+  <p class="fine">Free use is limited to 300 characters per request, one new audio per minute, and a daily character allowance per user. Need more, or an API key for your own app or school? <a href="https://ai2qatar.com/en/contact">Contact us</a>. We only store your Google account email to identify your free account. Voices use the open Kokoro model (Apache 2.0).</p>
+</main>
+<footer><div class="wrap">© Qatar AI Institute · <a href="https://ai2qatar.com/">ai2qatar.com</a></div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const pretty = v => {
+  const [p, name] = v.replace('kokoro-', '').split('_');
+  return name[0].toUpperCase() + name.slice(1) + ' (' + (p[0] === 'b' ? 'British' : 'American') + ' ' + (p[1] === 'f' ? 'female' : 'male') + ')';
+};
+const api = async (path, opt) => {
+  const r = await fetch(path, Object.assign({ credentials: 'same-origin' }, opt));
+  let j = null; try { j = await r.json(); } catch {}
+  return { r, j };
+};
+const loadScript = src => new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+});
+const msg = (j, fallback) => (j && typeof j.detail === 'string' ? j.detail : fallback).split(' | ')[0];
+
+async function loadVoices() {
+  try {
+    const d = await (await fetch('/voices')).json();
+    $('voice').innerHTML = d.voices.filter(v => v.startsWith('kokoro-')).map(v => `<option value="${v}"${v === d.default ? ' selected' : ''}>${pretty(v)}</option>`).join('');
+  } catch { $('err').textContent = 'Could not load voices. Please refresh.'; }
+}
+function showApp(me) {
+  $('gate').hidden = true; $('f').hidden = false; $('who').hidden = false;
+  $('whoName').textContent = 'Signed in as ' + (me.name || 'you');
+  loadVoices();
+}
+function showGate() { $('f').hidden = true; $('who').hidden = true; $('gate').hidden = false; }
+
+async function finish(path, body) {
+  $('gerr').textContent = '';
+  const { r, j } = await api(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (r.ok && j && j.ok) showApp(j); else $('gerr').textContent = msg(j, 'Sign-in failed. Please try again.');
+}
+
+(async () => {
+  const me = await api('/auth/me');
+  if (me.r.ok) { showApp(me.j); return; }
+  showGate();
+  const cfg = (await api('/auth/config')).j || {};
+  if (!cfg.google) { $('gerr').textContent = 'Sign-in is not available right now. Please try again later.'; return; }
+  try {
+    await loadScript('https://accounts.google.com/gsi/client');
+    google.accounts.id.initialize({ client_id: cfg.google, callback: x => finish('/auth/google', { credential: x.credential }), ux_mode: 'popup' });
+    google.accounts.id.renderButton($('gbtn'), { theme: 'outline', size: 'large', text: 'signin_with' });
+  } catch { $('gerr').textContent = 'Could not load Google sign-in. Please refresh.'; }
+})();
+
+$('logout').addEventListener('click', async e => { e.preventDefault(); await api('/auth/logout', { method: 'POST' }); $('out').hidden = true; showGate(); });
+const upd = () => { $('count').textContent = $('text').value.length + ' / 300'; };
+$('text').addEventListener('input', upd); upd();
+$('speed').addEventListener('input', () => { $('sv').textContent = Number($('speed').value).toFixed(1) + '×'; });
+
+let lastUrl = null;
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); $('err').textContent = '';
+  const text = $('text').value.trim();
+  if (!text) { $('err').textContent = 'Please type some text.'; return; }
+  $('go').disabled = true; $('go').textContent = 'Generating…';
+  try {
+    const r = await fetch('/tts', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, voice: $('voice').value, speed: Number($('speed').value), format: 'mp3' }) });
+    if (r.status === 401) { showGate(); $('gerr').textContent = 'Your session expired. Please sign in again.'; return; }
+    if (!r.ok) { let j = null; try { j = await r.json(); } catch {} $('err').textContent = msg(j, 'Something went wrong. Please try again.'); return; }
+    const url = URL.createObjectURL(await r.blob());
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = url; $('player').src = url; $('dl').href = url; $('out').hidden = false; $('player').play().catch(() => {});
+  } catch { $('err').textContent = 'Network error. Please try again.'; }
+  finally { $('go').disabled = false; $('go').textContent = 'Generate audio'; }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+transformers==5.23.0
+sentencepiece
+soundfile
+numpy
+huggingface_hub
+# fork that adds the config flags the Farsi model needs (pinned to the commit I tested)
+pocket-tts @ git+https://github.com/mallahyari/pocket-tts@3807c204babb5fe54be8fe18a362a58315e870d6

@@ -1,0 +1,34 @@
+services:
+  tts:
+    build: .
+    container_name: tts
+    env_file: .env
+    ports:
+      - "127.0.0.1:8080:8080"   # only reachable from the server itself; expose it through Nginx or Cloudflare Tunnel
+    volumes:
+      - tts-cache:/cache        # generated audio survives restarts and rebuilds
+      - tts-data:/data          # customer keys + usage (back this up!)
+    mem_limit: 1500m          # Kokoro model (server has ~3.8 GB total)
+    cpus: 1.5
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+  tts-fa:                      # Farsi voices (Pocket-TTS); reached only by the tts container
+    build:
+      context: .
+      dockerfile: Dockerfile.fa
+    container_name: tts-fa
+    environment:
+      FA_THREADS: "2"
+    mem_limit: 1400m
+    cpus: 1.5
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+volumes:
+  tts-cache:
+  tts-data:

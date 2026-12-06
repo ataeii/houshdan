@@ -1,0 +1,63 @@
+{
+  "_note": "Fill in per course when known; empty = the page says 'contact us'. Keys: schedule (e.g. 'شنبه و دوشنبه، ۱۸ تا ۲۰'), duration, price, start. Redeploy to publish.",
+  "nlp": {
+    "schedule": "",
+    "duration": "",
+    "price": "",
+    "start": ""
+  },
+  "robotics": {
+    "schedule": "",
+    "duration": "",
+    "price": "",
+    "start": ""
+  },
+  "cv": {
+    "schedule": "",
+    "duration": "",
+    "price": "",
+    "start": ""
+  },
+  "fin-risk": {
+    "schedule": "",
+    "duration": "",
+    "price": "",
+    "start": ""
+  },
+  "fin-ai": {
+    "schedule": "",
+    "duration": "",
+    "price": "",
+    "start": ""
+  },
+  "fin-services": {
+    "schedule": "",
+    "duration": "",
+    "price": "",
+    "start": ""
+  },
+  "fin-world": {
+    "schedule": "",
+    "duration": "",
+    "price": "",
+    "start": ""
+  },
+  "fin-s1": {
+    "schedule": "",
+    "duration": "",
+    "price": "",
+    "start": ""
+  },
+  "fin-s2": {
+    "schedule": "",
+    "duration": "",
+    "price": "",
+    "start": ""
+  },
+  "fin-s3": {
+    "schedule": "",
+    "duration": "",
+    "price": "",
+    "start": ""
+  }
+}

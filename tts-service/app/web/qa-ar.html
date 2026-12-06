@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل النص إلى كلام بالذكاء الاصطناعي مجانًا | معهد قطر للذكاء الاصطناعي</title>
+<meta name="description" content="تحويل النص العربي إلى كلام مجانًا من معهد قطر للذكاء الاصطناعي. سجّل الدخول بحساب جوجل، اكتب حتى 300 حرف، اختر الفصحى أو اللهجة العراقية، ثم استمع أو نزّل الصوت.">
+<link rel="canonical" href="https://tts.ai2qatar.com/ar">
+<link rel="alternate" hreflang="en" href="https://tts.ai2qatar.com/">
+<link rel="alternate" hreflang="ar" href="https://tts.ai2qatar.com/ar">
+<meta property="og:title" content="تحويل النص إلى كلام بالذكاء الاصطناعي مجانًا | معهد قطر للذكاء الاصطناعي">
+<meta property="og:description" content="تحويل النص العربي إلى كلام مجانًا. سجّل الدخول بحساب جوجل.">
+<meta property="og:url" content="https://tts.ai2qatar.com/ar">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"تحويل النص إلى كلام","url":"https://tts.ai2qatar.com/ar","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"معهد قطر للذكاء الاصطناعي","url":"https://ai2qatar.com/ar"}}</script>
+<style>
+:root{--bg:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--card:#f8fafc;--brand:#4338ca;--brand-ink:#fff;--err:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--ink:#e2e8f0;--muted:#94a3b8;--line:#1e293b;--card:#111933;--brand:#818cf8;--brand-ink:#0b1020;--err:#fca5a5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Segoe UI",Tahoma,system-ui,-apple-system,Roboto,sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+header a{color:var(--ink);text-decoration:none;font-weight:700}header a.back{font-weight:500;color:var(--muted);font-size:14px}
+header .lang{font-weight:500;color:var(--muted);font-size:14px}
+h1{font-size:2rem;line-height:1.4;margin:40px 0 8px}p.lead{color:var(--muted);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+textarea,select{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+textarea{min-height:140px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media (max-width:560px){.row{grid-template-columns:1fr}}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:6px}
+.meta a{color:var(--muted)}
+button{font:inherit;font-weight:600;background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:10px 20px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+#out{margin-top:20px}#out audio{width:100%}#out a{font-size:14px}
+#err,#gerr{color:var(--err);margin-top:12px;min-height:1.4em}
+.hint{color:var(--muted);font-size:14px;margin-top:12px}
+.fine{color:var(--muted);font-size:14px;margin:28px 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:20px 0;margin-top:40px}footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="https://ai2qatar.com/ar">معهد قطر للذكاء الاصطناعي</a><span><a class="lang" href="/" hreflang="en" lang="en">English</a> &nbsp;·&nbsp; <a class="back" href="https://ai2qatar.com/ar/courses">دوراتنا ←</a></span></div></header>
+<main class="wrap">
+  <h1>تحويل النص إلى كلام مجانًا</h1>
+  <p class="lead">سجّل الدخول بحساب جوجل (مجانًا)، ثم اكتب نصًا عربيًا، واختر الصوت، واستمع إلى الصوت أو نزّله.</p>
+
+  <div id="gate" class="card" hidden>
+    <p style="margin-top:0"><b>سجّل الدخول لاستخدام الأداة.</b> الأداة مجانية؛ والتسجيل فقط يساعدنا على منع إساءة الاستخدام.</p>
+    <div id="gbtn"></div>
+    <div id="gerr" role="alert"></div>
+  </div>
+
+  <div id="who" class="meta" hidden style="margin:0 0 8px"><span id="whoName"></span><a href="#" id="logout">تسجيل الخروج</a></div>
+
+  <form id="f" class="card" hidden>
+    <label for="text">النص</label>
+    <textarea id="text" maxlength="300">مرحبًا بكم في معهد قطر للذكاء الاصطناعي. تعلّموا الذكاء الاصطناعي من خلال دروس مباشرة عبر الإنترنت.</textarea>
+    <div class="meta"><span>حتى 300 حرف</span><span id="count">0 / 300</span></div>
+    <div class="row">
+      <div><label for="voice">الصوت</label><select id="voice"></select></div>
+      <div><label for="speed">السرعة: <span id="sv">1.0×</span></label><input id="speed" type="range" min="0.7" max="1.3" step="0.1" value="1" style="width:100%"></div>
+    </div>
+    <div style="margin-top:20px"><button id="go" type="submit">أنشئ الصوت</button></div>
+    <div class="hint">الصوت العربي أبطأ في التوليد من الإنجليزي: قد يستغرق من نصف دقيقة إلى دقيقتين، وأول مرة بعد فترة توقف أبطأ. يُرجى عدم إغلاق الصفحة.</div>
+    <div id="err" role="alert"></div>
+    <div id="out" hidden><audio id="player" controls></audio><div><a id="dl" download="speech.mp3">تنزيل MP3</a></div></div>
+  </form>
+
+  <p class="fine">الاستخدام المجاني محدود بـ 300 حرف لكل طلب، وصوت جديد واحد في الدقيقة، وحصة يومية من الحروف لكل مستخدم (الحروف العربية تُحتسب بأضعاف لأنها تستهلك معالجًا أكثر). تحتاج المزيد، أو مفتاح API لتطبيقك أو مدرستك؟ <a href="https://ai2qatar.com/ar/contact">تواصل معنا</a>. نحتفظ فقط ببريدك في جوجل لتعريف حسابك المجاني. الأصوات العربية تعمل بنموذج Habibi-TTS المفتوح (Apache 2.0).</p>
+</main>
+<footer><div class="wrap">© معهد قطر للذكاء الاصطناعي · <a href="https://ai2qatar.com/ar">ai2qatar.com</a></div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const NAMES = { 'ar-msa': 'العربية الفصحى', 'ar-iraqi': 'اللهجة العراقية' };
+const api = async (path, opt) => {
+  const r = await fetch(path, Object.assign({ credentials: 'same-origin' }, opt));
+  let j = null; try { j = await r.json(); } catch {}
+  return { r, j };
+};
+const loadScript = src => new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+});
+const msg = (j, fallback) => (j && typeof j.detail === 'string' ? j.detail : fallback).split(' | ')[0];
+
+async function loadVoices() {
+  try {
+    const d = await (await fetch('/voices')).json();
+    const ar = d.voices.filter(v => v.startsWith('ar-'));
+    $('voice').innerHTML = ar.map(v => `<option value="${v}">${NAMES[v] || v}</option>`).join('');
+    if (!ar.length) $('err').textContent = 'الأصوات العربية غير متاحة الآن. يُرجى المحاولة لاحقًا.';
+  } catch { $('err').textContent = 'تعذّر تحميل الأصوات. أعد تحميل الصفحة.'; }
+}
+function showApp(me) {
+  $('gate').hidden = true; $('f').hidden = false; $('who').hidden = false;
+  $('whoName').textContent = 'مسجّل الدخول باسم ' + (me.name || 'أنت');
+  loadVoices();
+}
+function showGate() { $('f').hidden = true; $('who').hidden = true; $('gate').hidden = false; }
+
+async function finish(path, body) {
+  $('gerr').textContent = '';
+  const { r, j } = await api(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (r.ok && j && j.ok) showApp(j); else $('gerr').textContent = 'تعذّر تسجيل الدخول. حاول مرة أخرى.';
+}
+
+(async () => {
+  const me = await api('/auth/me');
+  if (me.r.ok) { showApp(me.j); return; }
+  showGate();
+  const cfg = (await api('/auth/config')).j || {};
+  if (!cfg.google) { $('gerr').textContent = 'تسجيل الدخول غير متاح الآن. يُرجى المحاولة لاحقًا.'; return; }
+  try {
+    await loadScript('https://accounts.google.com/gsi/client');
+    google.accounts.id.initialize({ client_id: cfg.google, callback: x => finish('/auth/google', { credential: x.credential }), ux_mode: 'popup' });
+    google.accounts.id.renderButton($('gbtn'), { theme: 'outline', size: 'large', text: 'signin_with', locale: 'ar' });
+  } catch { $('gerr').textContent = 'تعذّر تحميل تسجيل الدخول عبر جوجل. أعد تحميل الصفحة.'; }
+})();
+
+$('logout').addEventListener('click', async e => { e.preventDefault(); await api('/auth/logout', { method: 'POST' }); $('out').hidden = true; showGate(); });
+const upd = () => { $('count').textContent = $('text').value.length + ' / 300'; };
+$('text').addEventListener('input', upd); upd();
+$('speed').addEventListener('input', () => { $('sv').textContent = Number($('speed').value).toFixed(1) + '×'; });
+
+let lastUrl = null;
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); $('err').textContent = '';
+  const text = $('text').value.trim();
+  if (!text) { $('err').textContent = 'يُرجى كتابة نص.'; return; }
+  $('go').disabled = true; $('go').textContent = 'جارٍ إنشاء الصوت…';
+  try {
+    const r = await fetch('/tts', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, voice: $('voice').value, speed: Number($('speed').value), format: 'mp3' }) });
+    if (r.status === 401) { showGate(); $('gerr').textContent = 'انتهت جلستك. يُرجى تسجيل الدخول مرة أخرى.'; return; }
+    if (!r.ok) {
+      let j = null; try { j = await r.json(); } catch {}
+      $('err').textContent = r.status === 429 ? 'وصلت إلى الحد المسموح الآن (دقيقة بين كل صوتين، أو الحصة اليومية). حاول لاحقًا.'
+        : r.status === 503 ? 'الخدمة المجانية ممتلئة اليوم أو مشغولة. حاول لاحقًا.' : msg(j, 'حدث خطأ. حاول مرة أخرى.');
+      return;
+    }
+    const url = URL.createObjectURL(await r.blob());
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = url; $('player').src = url; $('dl').href = url; $('out').hidden = false; $('player').play().catch(() => {});
+  } catch { $('err').textContent = 'خطأ في الشبكة. حاول مرة أخرى.'; }
+  finally { $('go').disabled = false; $('go').textContent = 'أنشئ الصوت'; }
+});
+</script>
+</body>
+</html>

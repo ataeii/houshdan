@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TTS Admin</title>
+<style>
+ body{font:15px system-ui,sans-serif;max-width:1000px;margin:2rem auto;padding:0 16px;color:#222}
+ input,button,select{font:inherit;padding:6px 8px;border:1px solid #bbb;border-radius:6px}
+ button{background:#0b5fff;color:#fff;border:0;cursor:pointer} button.gray{background:#666} button.red{background:#c62828}
+ label{display:flex;flex-direction:column;font-size:13px;gap:2px;color:#444}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;align-items:end}
+ .card{border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0} .card.off{opacity:.55;background:#fafafa}
+ .card h4{margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ .tag{font-size:12px;padding:2px 8px;border-radius:10px;background:#e8f5e9;color:#1b5e20} .tag.r{background:#ffebee;color:#b71c1c} .tag.e{background:#fff3e0;color:#e65100}
+ .bar{background:#eee;border-radius:4px;height:6px;margin-top:4px}.bar i{display:block;height:6px;border-radius:4px;background:#0b5fff}
+ .box{background:#eef4ff;border:1px solid #9bbcff;padding:12px;border-radius:8px;margin:12px 0;word-break:break-all} .err{color:#b00020}
+ .voices{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;max-height:120px;overflow:auto;border:1px solid #ddd;border-radius:6px;padding:6px}
+ .voices label{flex-direction:row;align-items:center;gap:4px;font-size:13px}
+ small{color:#666}
+ #su th{text-align:left;font-size:12px;color:#666;padding:8px;border-bottom:1px solid #ddd;white-space:nowrap} #su td{padding:8px;border-bottom:1px solid #eee;vertical-align:top}
+ #su tr.new td{background:#fffbe6} .tag.n{background:#fff3cd;color:#7a5b00} .tag.u{background:#e3f2fd;color:#0d47a1}
+ .card.flash{outline:3px solid #0b5fff}
+</style></head><body>
+<h1>TTS Admin</h1>
+<div class="grid" style="max-width:520px"><label>Admin key<input id="key" type="password" autocomplete="off"></label><button id="load">Load</button></div>
+<div id="msg" class="err"></div><div id="created"></div>
+
+<h3 id="cr_title">Course requests</h3>
+<div class="card" style="padding:0;overflow:auto"><table id="cr" style="border-collapse:collapse;width:100%;font-size:14px"></table></div>
+<h3 id="su_title">Sign-ups</h3>
+<div id="su_summary" class="box" style="display:none"></div>
+<div class="card" style="padding:0;overflow:auto"><table id="su" style="border-collapse:collapse;width:100%;font-size:14px"></table></div>
+
+<h3>New customer key</h3>
+<div class="card">
+ <div class="grid">
+  <label>Customer name<input id="n_name" placeholder="Acme School"></label>
+  <label>New requests / minute<input id="n_rate" type="number" value="30" min="1"></label>
+  <label>Characters / month <small>(0 = unlimited)</small><input id="n_quota" type="number" value="100000" min="0"></label>
+  <label>Max characters / request <small>(0 = default 600)</small><input id="n_max" type="number" value="0" min="0" max="5000"></label>
+  <label>Expires <small>(empty = never)</small><input id="n_exp" type="date"><span class="q"><button type="button" class="gray" data-q="1m">+1 month</button> <button type="button" class="gray" data-q="1y">+1 year</button></span></label>
+  <label>Note<input id="n_note" placeholder="contact, plan, etc."></label>
+ </div>
+ <p style="margin:10px 0 4px"><b>Allowed voices</b> <small>(none ticked = all voices)</small></p>
+ <div class="voices" id="n_voices"></div>
+ <p><button id="create">Create key</button></p>
+</div>
+
+<h3 id="title">Customers</h3>
+<div id="rows"></div>
+<p><small>Keys are stored hashed, so an existing key can't be shown again. If a customer loses theirs, revoke it and create a new one.</small></p>
+
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let VOICES=[]; try{$("key").value=sessionStorage.getItem("adm")||""}catch(e){}
+const H=()=>({"X-API-Key":$("key").value.trim(),"Content-Type":"application/json"});
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:H()});let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(r.status+" "+(typeof j.detail==="string"?j.detail:JSON.stringify(j.detail||"")));return j}
+const vbox=(cls,sel)=>VOICES.map(v=>`<label><input type="checkbox" class="${cls}" value="${v}"${sel.includes(v)?" checked":""}>${v.replace(/-medium$/,"")}</label>`).join("");
+const picked=root=>[...root.querySelectorAll("input[type=checkbox]:checked")].map(x=>x.value).join(",");
+const dstr=t=>t?new Date(t*1000).toISOString().slice(0,10):"";
+const dt=t=>t?new Date(t*1000).toLocaleString([], {dateStyle:"medium",timeStyle:"short"}):"";
+const CNAME={nlp:"NLP",robotics:"Robotics",cv:"Computer Vision","fin-risk":"FinTech: Risk & Security","fin-ai":"AI in Finance","fin-services":"AI in Financial Services (3 courses)","fin-world":"FinTech: Shaping Finance","fin-s1":"AI Fundamentals in FS","fin-s2":"Designing the Future of Finance","fin-s3":"Open Data & Intelligent Finance"},LV={beginner:"Beginner",advanced:"Advanced",unsure:"Not sure"},MD={inperson:"In person",online:"Online",any:"Either"};
+async function loadCourseRequests(){
+  const j=await api("admin/api/course-requests");
+  $("cr_title").textContent=`Course requests (${j.total}, ${j.unhandled} to handle)`;
+  $("cr").innerHTML=`<tr><th>When</th><th>Who</th><th>Phone</th><th>Course</th><th>Level</th><th>Mode</th><th>Note</th><th></th></tr>`+
+   (j.requests.map(r=>`<tr class="${r.handled?"":"new"}"><td>${dt(r.created)}</td><td><b>${esc(r.name)}</b></td><td dir="ltr">${esc(r.phone)}</td>
+     <td>${CNAME[r.course]||esc(r.course)}</td><td>${LV[r.level]||""}</td><td>${MD[r.mode]||""}</td><td>${esc(r.note)}</td>
+     <td><button class="gray ch" data-id="${r.id}" data-h="${r.handled?0:1}">${r.handled?"Reopen":"Done"}</button></td></tr>`).join("")||`<tr><td colspan="8">No requests yet.</td></tr>`);
+}
+document.addEventListener("click",async e=>{const b=e.target.closest(".ch");if(!b)return;
+  try{await api(`admin/api/course-requests/${b.dataset.id}/handled?handled=${b.dataset.h}`,{method:"POST"});await loadCourseRequests()}catch(x){$("msg").textContent=x.message}});
+async function loadSignups(){
+  const j=await api("admin/api/signups"); let seen=0; try{seen=+localStorage.getItem("adm_seen")||0}catch(e){}
+  const fresh=j.signups.filter(s=>s.created>seen).length;
+  $("su_title").textContent=`Sign-ups (${j.total})`;
+  const box=$("su_summary"); box.style.display="block";
+  box.innerHTML=`<b>${fresh}</b> new since your last visit${seen?"":" (first visit: everything is shown as new)"} · <b>${j.last_24h}</b> in the last 24 h · <b>${j.last_7d}</b> in the last 7 days`;
+  $("su").innerHTML=`<tr><th>Signed up</th><th>Who</th><th>How</th><th>Plan</th><th>This month</th><th>Set up</th><th>Last login</th><th></th></tr>`+
+   (j.signups.map(s=>`<tr class="${s.created>seen?"new":""}"><td>${dt(s.created)}${s.created>seen?' <span class="tag n">NEW</span>':""}</td>
+     <td><b dir="ltr">${esc(s.who)}</b></td><td>${esc(s.method)}</td>
+     <td><span class="tag ${s.plan==="free"?"":"u"}">${s.plan}</span>${s.active?"":' <span class="tag r">revoked</span>'}</td>
+     <td>${s.month_chars.toLocaleString()} chars · ${s.month_requests} req</td>
+     <td>${s.has_api_key?"API key":""} ${s.voices?s.voices+" voice(s)":""}</td><td>${dt(s.last_login)}</td>
+     <td><button class="gray manage" data-id="${s.key_id}">Manage</button></td></tr>`).join("")||`<tr><td colspan="8">No sign-ups yet.</td></tr>`);
+  try{localStorage.setItem("adm_seen",String(Math.floor(Date.now()/1000)))}catch(e){}
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".manage");if(!b)return;const c=document.querySelector(`.card[data-id="${b.dataset.id}"]`);
+  if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),2500)}});
+async function load(){ $("msg").textContent="";
+  try{ if(!VOICES.length){VOICES=(await (await fetch("voices")).json()).voices; $("n_voices").innerHTML=vbox("nv",[])}
+   const j=await api("admin/api/customers"); try{sessionStorage.setItem("adm",$("key").value.trim())}catch(e){}
+   try{await loadCourseRequests()}catch(e){$("msg").textContent="Course requests: "+e.message}
+   try{await loadSignups()}catch(e){$("msg").textContent="Sign-ups: "+e.message}
+   $("title").textContent=`Customers (${j.customers.length}) · usage for ${j.month}`;
+   const now=Date.now()/1000;
+   $("rows").innerHTML=j.customers.map(c=>{const pct=c.monthly_chars?Math.min(100,100*c.month_chars/c.monthly_chars):0, exp=c.expires&&c.expires<now;
+    return `<div class="card ${c.active&&!exp?"":"off"}" data-id="${c.key_id}">
+     <h4><span><b>${esc(c.name)}</b> <code>tts_${c.key_hint}…</code> <small>created ${dstr(c.created)}</small></span>
+      <span>${c.active?(exp?'<span class="tag e">Expired</span>':'<span class="tag">Active</span>'):'<span class="tag r">Revoked</span>'}</span></h4>
+     <small>${c.month_chars.toLocaleString()} chars / ${c.month_requests} requests this month · ${c.total_chars.toLocaleString()} all-time</small>
+     ${c.monthly_chars?`<div class="bar"><i style="width:${pct}%"></i></div>`:""}
+     <div class="grid" style="margin-top:10px">
+      <label>Requests / min<input type="number" class="rate" value="${c.rate_per_min}" min="1"></label>
+      <label>Chars / month<input type="number" class="quota" value="${c.monthly_chars}" min="0"></label>
+      <label>Max chars / request<input type="number" class="max" value="${c.max_chars}" min="0" max="5000"></label>
+      <label>Expires<input type="date" class="exp" value="${dstr(c.expires)}"><span class="q"><button type="button" class="gray" data-q="1m">+1 month</button> <button type="button" class="gray" data-q="1y">+1 year</button></span></label>
+      <label>Note<input class="note" value="${esc(c.note)}"></label></div>
+     <p style="margin:10px 0 4px"><small>Allowed voices (none ticked = all)</small></p>
+     <div class="voices">${vbox("ev",c.allowed_voices.split(","))}</div>
+     <p><button class="save">Save changes</button> <button class="toggle ${c.active?"red":"gray"}" data-a="${c.active?0:1}">${c.active?"Revoke":"Restore"}</button></p></div>`}).join("")||"<p>No customers yet.</p>";
+  }catch(e){$("msg").textContent="Error: "+e.message}}
+$("load").onclick=load;
+$("create").onclick=async()=>{try{const j=await api("admin/api/customers",{method:"POST",body:JSON.stringify({name:$("n_name").value,
+   rate_per_min:+$("n_rate").value,monthly_chars:+$("n_quota").value,max_chars:+$("n_max").value,expires:$("n_exp").value,
+   note:$("n_note").value,allowed_voices:picked($("n_voices"))})});
+  $("created").innerHTML=`<div class="box"><b>${esc(j.name)}</b> — copy this key now, it will not be shown again:<br><code>${esc(j.key)}</code></div>`;
+  $("n_name").value="";$("n_note").value="";load()}catch(e){$("msg").textContent="Error: "+e.message}};
+$("rows").onclick=async e=>{const card=e.target.closest(".card");if(!card)return;const id=card.dataset.id;let body;
+  if(e.target.classList.contains("save"))body={rate_per_min:+card.querySelector(".rate").value,monthly_chars:+card.querySelector(".quota").value,
+     max_chars:+card.querySelector(".max").value,expires:card.querySelector(".exp").value,note:card.querySelector(".note").value,allowed_voices:picked(card)};
+  else if(e.target.classList.contains("toggle"))body={active:e.target.dataset.a==="1"};else return;
+  try{await api("admin/api/customers/"+id,{method:"PATCH",body:JSON.stringify(body)});load()}catch(err){$("msg").textContent="Error: "+err.message}};
+if($("key").value)load();else fetch("voices").then(r=>r.json()).then(j=>{VOICES=j.voices;$("n_voices").innerHTML=vbox("nv",[])});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;
+ const inp=b.closest("label").querySelector("input[type=date]"),d=new Date();
+ if(b.dataset.q==="1m")d.setMonth(d.getMonth()+1);else d.setFullYear(d.getFullYear()+1);
+ inp.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");});
+</script></body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTS Tester</title>
+<style>
+  body{font:16px system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 16px;color:#222}
+  label{display:block;margin:14px 0 4px;font-weight:600;font-size:14px}
+  textarea,input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:8px;border:1px solid #bbb;border-radius:6px}
+  textarea{height:140px;resize:vertical}
+  button{background:#0b5fff;color:#fff;border:0;margin-top:16px;cursor:pointer;padding:10px}
+  button:disabled{opacity:.6;cursor:wait}
+  .row{display:flex;gap:12px}.row>div{flex:1}
+  #status{margin-top:12px;font-size:14px;color:#555;min-height:1.2em}
+  audio{width:100%;margin-top:12px}
+  .err{color:#b00020}
+</style>
+</head>
+<body>
+<h1>TTS Tester</h1>
+<label for="key">API key</label>
+<input id="key" type="password" placeholder="X-API-Key" autocomplete="off">
+<label for="voice">Voice</label>
+<select id="voice"></select>
+<label for="preset">Character</label>
+<select id="preset">
+  <option value="0,1">Natural</option>
+  <option value="5,1.05">Child</option>
+  <option value="2,1">Young</option>
+  <option value="-2,0.88">Senior (older, slower)</option>
+  <option value="4,1">Higher / female-ish (for male voices)</option>
+  <option value="-4,1">Deeper / male-ish (for female voices)</option>
+</select>
+<label for="text">Text</label>
+<textarea id="text">Welcome to Word Village!</textarea>
+<div class="row">
+  <div><label for="pitch">Pitch: <span id="pv">0</span> semitones</label>
+    <input id="pitch" type="range" min="-8" max="8" step="1" value="0"></div>
+  <div><label for="speed">Speed: <span id="sv">1.0</span></label>
+    <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1"></div>
+  <div><label for="fmt">Format</label>
+    <select id="fmt"><option>mp3</option><option>ogg</option><option>wav</option></select></div>
+</div>
+<button id="go">Speak</button>
+<div id="status"></div>
+<audio id="player" controls></audio>
+<script>
+const $ = id => document.getElementById(id);
+const SAMPLES = {en:"Welcome to Word Village!", ar:"مرحبا بكم في قرية الكلمات", fa:"به دهکده کلمات خوش آمدید"};
+try { $("key").value = localStorage.getItem("tts_key") || ""; } catch(e){}
+$("pitch").oninput = () => $("pv").textContent = $("pitch").value;
+$("preset").onchange = () => {
+  const [p, sp] = $("preset").value.split(",");
+  $("pitch").value = p; $("pv").textContent = p; $("speed").value = sp; $("sv").textContent = (+sp).toFixed(1);
+};
+$("speed").oninput = () => $("sv").textContent = (+$("speed").value).toFixed(1);
+
+async function loadVoices(){
+  try{
+    const r = await fetch("voices"); const j = await r.json();
+    const g = v => (j.info && j.info[v] && j.info[v].gender) || "";
+    $("voice").innerHTML = j.voices.map(v=>`<option value="${v}"${v===j.default?" selected":""}>${v.replace(/-medium$/,"")}${g(v)?" ("+g(v)+")":""}</option>`).join("");
+  }catch(e){ $("status").textContent = "Could not load voices"; }
+}
+$("voice").onchange = () => {
+  const vv = $("voice").value, lang = vv.startsWith("kokoro") ? "en" : vv.slice(0,2);
+  $("text").value = SAMPLES[lang] || $("text").value;
+  $("text").dir = (lang==="ar"||lang==="fa") ? "rtl" : "ltr";
+};
+
+$("go").onclick = async () => {
+  const key = $("key").value.trim();
+  try { localStorage.setItem("tts_key", key); } catch(e){}
+  $("go").disabled = true; $("status").className=""; $("status").textContent = "Generating…";
+  const t0 = performance.now();
+  try{
+    const r = await fetch("tts", {method:"POST",
+      headers:{"Content-Type":"application/json","X-API-Key":key},
+      body: JSON.stringify({text:$("text").value, voice:$("voice").value,
+                            speed:+$("speed").value, pitch:+$("pitch").value, format:$("fmt").value})});
+    if(!r.ok){ let m=r.status; try{ m += " " + (await r.json()).detail }catch(e){}; throw new Error(m); }
+    const blob = await r.blob();
+    $("player").src = URL.createObjectURL(blob);
+    $("player").play().catch(()=>{});
+    $("status").textContent = `Done in ${Math.round(performance.now()-t0)} ms · cache: ${r.headers.get("X-Cache")||"?"} · ${(blob.size/1024).toFixed(1)} KB`;
+  }catch(e){ $("status").className="err"; $("status").textContent = "Error: " + e.message; }
+  $("go").disabled = false;
+};
+loadVoices();
+</script>
+</body>
+</html>

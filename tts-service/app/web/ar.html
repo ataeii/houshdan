@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فراسة TTS | تحويل النص إلى كلام بالذكاء الاصطناعي (مجاناً)</title>
+<meta name="description" content="فراسة TTS يحوّل النص الإنجليزي والفارسي إلى صوت طبيعي خلال ثوانٍ. سجّل الدخول بحساب فراسة (Google أو Apple)، واحصل على 10,000 حرف مجاناً كل شهر، وواجهة API للمطورين.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://tts.farasa-iq.com/">
+<link rel="alternate" hreflang="ar" href="https://tts.farasa-iq.com/">
+<link rel="alternate" hreflang="en" href="https://tts.farasa-iq.com/en">
+<link rel="alternate" hreflang="x-default" href="https://tts.farasa-iq.com/">
+<link rel="preload" href="/assets/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0c'/%3E%3Cpath d='M14 36h6v-8h-6zm10 8h6V20h-6zm10-4h6V24h-6zm10 2h6V22h-6z' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="فراسة TTS">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://tts.farasa-iq.com/">
+<meta property="og:title" content="فراسة TTS | تحويل النص إلى كلام بالذكاء الاصطناعي">
+<meta property="og:description" content="حوّل نصوصك إلى صوت طبيعي خلال ثوانٍ. تسجيل الدخول بحساب Google أو Apple، وخطة مجانية وواجهة API.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="فراسة TTS | تحويل النص إلى كلام بالذكاء الاصطناعي">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "url": "https://tts.farasa-iq.com/", "name": "فراسة TTS", "inLanguage": "ar"}, {"@type": "WebApplication", "name": "فراسة TTS", "alternateName": "Farasa TTS", "url": "https://tts.farasa-iq.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "inLanguage": ["en", "fa"], "description": "خدمة تحويل النص إلى كلام بالذكاء الاصطناعي (الإنجليزية والفارسية) مع خطة مجانية وواجهة API.", "offers": {"@type": "Offer", "name": "الخطة المجانية", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "provider": {"@type": "Organization", "name": "فراسة", "url": "https://farasa-iq.com/", "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "url": "https://wa.me/hadiataei", "availableLanguage": ["ar", "en"]}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما هو فراسة TTS؟", "acceptedAnswer": {"@type": "Answer", "text": "خدمة تحوّل النص المكتوب إلى صوت منطوق باستخدام نماذج ذكاء اصطناعي. تدعم حالياً الإنجليزية والفارسية."}}, {"@type": "Question", "name": "هل يدعم اللغة العربية؟", "acceptedAnswer": {"@type": "Answer", "text": "ليس بعد. الأصوات المتاحة اليوم للإنجليزية والفارسية. إن كنت بحاجة إلى صوت عربي فتواصل معنا على واتساب (@hadiataei)."}}, {"@type": "Question", "name": "كيف أسجّل الدخول؟", "acceptedAnswer": {"@type": "Answer", "text": "بنفس حسابك في فراسة (farasa-iq.com) عبر Google أو Apple بنقرة واحدة. إن لم يكن لديك حساب فسيُنشأ لك حساب فراسة تلقائياً. لا نحتاج كلمة مرور أو بطاقة بنكية."}}, {"@type": "Question", "name": "هل الخدمة مجانية؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. كل حساب يحصل على 10,000 حرف مجاناً كل شهر، بحد أقصى 300 حرف للطلب وصوت جديد واحد في الدقيقة. للاستخدام الأكبر تتوفر الخطة المميّزة."}}, {"@type": "Question", "name": "هل أستطيع استخدام الأصوات في عمل تجاري؟", "acceptedAnswer": {"@type": "Answer", "text": "الأصوات الإنجليزية تعتمد على نموذج بترخيص Apache 2.0 المفتوح، أما الأصوات الفارسية فللاستخدام غير التجاري فقط. للاستخدام التجاري تواصل معنا."}}, {"@type": "Question", "name": "كيف أحصل على مفتاح API؟", "acceptedAnswer": {"@type": "Answer", "text": "بعد تسجيل الدخول افتح قسم «API» واضغط «إنشاء مفتاح». يظهر المفتاح مرة واحدة فقط، فاحفظه في مكان آمن."}}, {"@type": "Question", "name": "ماذا يحدث لبياناتي؟", "acceptedAnswer": {"@type": "Answer", "text": "تسجيل الدخول يتم عبر حساب فراسة، ونحفظ معرّف حسابك وبريدك الإلكتروني وآخر 100 طلب في سجلك. لا نطلب كلمة مرور ولا بيانات دفع."}}]}]}</script>
+<style>
+/*CSS*/
+.btn.wa{background:#25d366;color:#fff;border-color:#25d366}.btn.wa:hover{background:#1ebe5b;opacity:1}
+.ctrl-note{background:var(--bg2);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--muted)}
+.ctrl-note.warn{color:var(--danger)}
+.social{display:grid;gap:10px;justify-items:center;margin:8px 0 4px}
+.sbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:300px;max-width:100%;height:44px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);cursor:pointer;font-weight:600;font-size:15px}
+.sbtn:hover{background:var(--bg2)}
+.sbtn.apple{background:#000;color:#fff;border-color:#000}
+.sbtn.apple:hover{opacity:.88}
+textarea#text{direction:ltr;text-align:left;unicode-bidi:plaintext;text-align:start}
+.price{direction:ltr;text-align:start}
+.modelrow td:first-child{white-space:nowrap}
+table.t2{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:14.5px}
+table.t2 th,table.t2 td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:start;vertical-align:top}
+table.t2 td{color:var(--muted)}table.t2 td:first-child,table.t2 th{color:var(--ink)}
+footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}footer .links a{color:var(--muted)}
+@media (max-width:760px){.grid3,.plans{grid-template-columns:1fr}.sec{padding:36px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="/"><i></i>فراسة TTS</a>
+  <nav id="nav" hidden>
+    <button data-tab="studio" aria-current="page">تحويل النص إلى كلام</button>
+    <button data-tab="voice">صوتي</button>
+    <button data-tab="history">السجل</button>
+    <button data-tab="api">API</button>
+  </nav>
+  <span style="flex:1" id="spacer"></span>
+  <a class="btn sm" href="/en" hreflang="en" lang="en" style="margin-inline-end:8px">English</a>
+  <div id="guest"><button class="btn dark sm" data-login>تسجيل الدخول</button></div>
+  <div id="user" class="who" hidden><span class="ph"><b id="uname"></b></span><button class="btn sm" id="logout">خروج</button></div>
+</div></header>
+
+<!-- landing (not signed in) -->
+<main id="landing" class="wrap">
+  <section class="hero">
+    <div class="copy">
+      <div class="eyebrow">تحويل النص إلى كلام بالذكاء الاصطناعي</div>
+      <h1>حوّل نصوصك إلى صوت طبيعي<br>خلال ثوانٍ</h1>
+      <p class="lead">فراسة TTS خدمة تحوّل النص المكتوب إلى صوت منطوق باستخدام نماذج ذكاء اصطناعي مفتوحة المصدر. اكتب نصاً، اختر صوتاً، ثم استمع إلى الملف أو نزّله — أو اربط الخدمة ببرنامجك عبر واجهة API.</p>
+      <div class="cta">
+        <button class="btn dark" data-login>ابدأ مجاناً بحساب فراسة</button>
+        <a class="btn" href="#model">ما هو النموذج؟</a>
+      </div>
+      <div class="fine" id="freeLine">نفس حسابك في فراسة، بنقرة واحدة؛ بدون كلمة مرور وبدون بطاقة بنكية.</div>
+      <div class="uses">
+        <h3>مناسب لـ</h3>
+        <div class="use"><span class="ic">🎙</span>التعليق الصوتي والبودكاست</div>
+        <div class="use"><span class="ic">🎓</span>المحتوى التعليمي</div>
+        <div class="use"><span class="ic">🎬</span>الفيديو ومنصات التواصل</div>
+        <div class="use"><span class="ic">⚙️</span>الربط مع التطبيقات عبر API</div>
+      </div>
+    </div>
+    <div id="voices-demo">
+      <div class="crumb"><span>اختر الصوت</span><span>›</span><span>حوّل النص</span></div>
+      <div class="vlist" id="demoVoices"></div>
+      <div class="note contact" id="contactLanding" style="margin-top:14px"></div>
+      <p class="fine">سجّل الدخول لتجربة الأصوات.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="model">
+    <h2>ما هو النموذج؟</h2>
+    <p>فراسة TTS (Text&nbsp;to&nbsp;Speech) ليس تسجيلاً لصوت إنسان، بل <b>نموذج ذكاء اصطناعي</b> يقرأ النص ثم يولّد الصوت. يمرّ النص بثلاث مراحل: (١) تنظيف النص وتحويل الأرقام والرموز إلى كلمات، (٢) تحديد طريقة نطق كل كلمة، (٣) توليد الموجة الصوتية التي تسمعها. نستخدم نماذج مفتوحة المصدر صغيرة الحجم تعمل بسرعة على خادم عادي، من دون إرسال نصوصك إلى خدمات خارجية.</p>
+    <table class="t2">
+      <tr><th>النموذج</th><th>اللغة</th><th>الحجم</th><th>الترخيص</th></tr>
+      <tr><td dir="ltr">Kokoro-82M</td><td>الإنجليزية (أمريكية وبريطانية): 7 أصوات</td><td>82 مليون معامل</td><td>Apache&nbsp;2.0 (يسمح بالاستخدام التجاري)</td></tr>
+      <tr><td dir="ltr">Pocket-TTS Farsi v2</td><td>الفارسية: 3 أصوات</td><td>109 ملايين معامل</td><td>CC&nbsp;BY-NC 4.0 (للاستخدام غير التجاري فقط)</td></tr>
+    </table>
+    <div class="ctrl-note warn"><b>ملاحظة صريحة:</b> اللغة العربية غير مدعومة بعد؛ الأصوات المتاحة حالياً للإنجليزية والفارسية. إن كنت بحاجة إلى صوت عربي فتواصل معنا.</div>
+  </section>
+
+  <section class="sec" id="features">
+    <h2>المزايا</h2>
+    <div class="grid3">
+      <div class="card pad"><h3>أصوات متعددة</h3><p>سبعة أصوات إنجليزية (أمريكية وبريطانية، رجالية ونسائية) وثلاثة أصوات فارسية.</p></div>
+      <div class="card pad"><h3>سرعة ونبرة</h3><p>غيّر سرعة الكلام من نصف السرعة إلى الضعف، وعدّل حدّة الصوت.</p></div>
+      <div class="card pad"><h3>MP3 وOGG وWAV</h3><p>نزّل الملف بالصيغة التي تناسبك واستخدمه في الفيديو أو البودكاست أو موقعك.</p></div>
+      <div class="card pad"><h3>سجل الاستخدام</h3><p>تُحفظ آخر طلباتك في حسابك لتعيد استخدامها بسهولة.</p></div>
+      <div class="card pad"><h3>واجهة API</h3><p>أنشئ مفتاح API من حسابك واستخدم الخدمة داخل تطبيقك أو موقعك أو روبوتك.</p></div>
+      <div class="card pad"><h3>حساب واحد</h3><p>تدخل بحساب فراسة نفسه، فلا حاجة لحساب جديد ولا لكلمة مرور.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <h2>كيف أبدأ؟</h2>
+    <ol class="steps">
+      <li><b>سجّل الدخول بحساب فراسة.</b> هو نفسه حسابك في farasa-iq.com، بنقرة واحدة عبر Google أو Apple.</li>
+      <li><b>اكتب النص واختر الصوت.</b> يمكنك ضبط السرعة والنبرة وصيغة الملف.</li>
+      <li><b>استمع ونزّل الملف،</b> أو أنشئ مفتاح API من قسم «API» لربط الخدمة ببرنامجك.</li>
+    </ol>
+    <p><button class="btn dark" data-login>ابدأ مجاناً</button></p>
+  </section>
+
+  <section class="sec" id="pricing">
+    <h2>الخطة المجانية والخطة المميّزة</h2>
+    <div class="plans">
+      <div class="card pad plan">
+        <h3>مجانية</h3>
+        <div class="price">0</div>
+        <ul>
+          <li>تسجيل الدخول بحساب فراسة (Google أو Apple)</li>
+          <li>10,000 حرف مجاناً كل شهر</li>
+          <li>حتى 300 حرف في الطلب الواحد</li>
+          <li>صوت جديد واحد في الدقيقة</li>
+          <li>الأصوات الإنجليزية والفارسية (الفارسية للاستخدام غير التجاري فقط)</li>
+          <li>سجل الطلبات وتنزيل MP3 وOGG وWAV</li>
+          <li>مفتاح API شخصي بالحدود نفسها</li>
+        </ul>
+        <button class="btn dark" data-login>ابدأ مجاناً</button>
+      </div>
+      <div class="card pad plan premium">
+        <h3>مميّزة <span class="tag">لاحتياجات أكبر</span></h3>
+        <div class="price" style="direction:rtl">حسب احتياجك</div>
+        <ul>
+          <li>نصوص أطول في الطلب الواحد</li>
+          <li>عدد أكبر من الأصوات في الدقيقة</li>
+          <li>حصة شهرية مخصّصة</li>
+          <li><b>مفتاح API مخصّص</b> صالح لمدة شهر أو سنة</li>
+          <li>تحديد الأصوات المسموحة لكل عميل</li>
+          <li>دعم ومساعدة في الربط مع برنامجك</li>
+        </ul>
+        <p class="call">للحصول على الخطة المميّزة تواصل معنا على واتساب:<br><a class="btn wa" href="https://wa.me/hadiataei" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.6L3 29l7-1.8c1.8 1 3.8 1.5 6 1.5 7 0 12.7-5.7 12.7-12.7C28.7 8.7 23 3 16 3zm0 23.3c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4a10.4 10.4 0 1 1 9 5zm5.7-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-1.9-.9-3.1-1.7-4.3-3.8-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.1.9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.2-.3-.2-.6-.4z"/></svg><span dir="ltr">@hadiataei</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="api-info">
+    <h2>واجهة API لتحويل النص إلى كلام</h2>
+    <p>بعد تسجيل الدخول أنشئ مفتاحاً من قسم «API» وأرسل طلب HTTP بسيطاً لتحصل على ملف الصوت. المفاتيح المجانية لها حدود الخطة المجانية، والمفاتيح المميّزة تُضبط حسب الاتفاق معك.</p>
+    <pre class="code" dir="ltr">curl -X POST https://tts.farasa-iq.com/tts \
+  -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"text":"Welcome to Farasa TTS","voice":"kokoro-af_heart","format":"mp3"}' \
+  -o speech.mp3</pre>
+  </section>
+
+  <section class="sec" id="faq">
+    <h2>الأسئلة الشائعة</h2>
+    <details><summary>ما هو فراسة TTS؟</summary><p>خدمة تحوّل النص المكتوب إلى صوت منطوق باستخدام نماذج ذكاء اصطناعي. تدعم حالياً الإنجليزية والفارسية.</p></details>
+    <details><summary>هل يدعم اللغة العربية؟</summary><p>ليس بعد. الأصوات المتاحة اليوم للإنجليزية والفارسية. إن كنت بحاجة إلى صوت عربي فتواصل معنا على واتساب (<a href="https://wa.me/hadiataei" target="_blank" rel="noopener" dir="ltr">@hadiataei</a>).</p></details>
+    <details><summary>كيف أسجّل الدخول؟</summary><p>بنفس حسابك في فراسة (farasa-iq.com) عبر Google أو Apple بنقرة واحدة. إن لم يكن لديك حساب فسيُنشأ لك حساب فراسة تلقائياً. لا نحتاج كلمة مرور أو بطاقة بنكية.</p></details>
+    <details><summary>هل الخدمة مجانية؟</summary><p>نعم. كل حساب يحصل على 10,000 حرف مجاناً كل شهر، بحد أقصى 300 حرف للطلب وصوت جديد واحد في الدقيقة. للاستخدام الأكبر تتوفر الخطة المميّزة.</p></details>
+    <details><summary>هل أستطيع استخدام الأصوات في عمل تجاري؟</summary><p>الأصوات الإنجليزية تعتمد على نموذج بترخيص Apache 2.0 المفتوح، أما الأصوات الفارسية فللاستخدام غير التجاري فقط. للاستخدام التجاري تواصل معنا.</p></details>
+    <details><summary>كيف أحصل على مفتاح API؟</summary><p>بعد تسجيل الدخول افتح قسم «API» واضغط «إنشاء مفتاح». يظهر المفتاح مرة واحدة فقط، فاحفظه في مكان آمن.</p></details>
+    <details><summary>ماذا يحدث لبياناتي؟</summary><p>تسجيل الدخول يتم عبر حساب فراسة، ونحفظ معرّف حسابك وبريدك الإلكتروني وآخر 100 طلب في سجلك. لا نطلب كلمة مرور ولا بيانات دفع.</p></details>
+  </section>
+
+  <section class="sec final">
+    <h2>حوّل نصك إلى صوت الآن</h2>
+    <p><button class="btn dark" data-login>ابدأ مجاناً بحساب فراسة</button></p>
+  </section>
+</main>
+
+<!-- studio (signed in) -->
+<main id="studio" class="wrap" hidden>
+  <div class="studio" id="paneStudio">
+    <section class="main">
+      <div class="ctrl-note" id="langNote">الأصوات المتاحة: الإنجليزية والفارسية. العربية غير مدعومة بعد. عند كتابة النص يُختار الصوت المناسب للغته.</div>
+      <div class="card">
+        <textarea id="text" spellcheck="false" placeholder="اكتب نصك هنا…" maxlength="5000">Welcome to Farasa TTS. Type something here, and hear it spoken in a natural voice.</textarea>
+        <div class="tabar">
+          <div class="chips" id="samples"></div>
+          <span class="count" id="count"></span>
+        </div>
+      </div>
+      <div class="cta">
+        <button class="btn dark" id="go">تحويل إلى صوت</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+        <span class="fine" style="margin:0">يمكن لكل حساب إنشاء صوت جديد واحد في الدقيقة (حتى 300 حرف).</span>
+      </div>
+      <div class="note contact" id="contactStudio"></div>
+      <div class="card player" id="playerBox" hidden>
+        <audio id="player" controls></audio>
+        <div><a class="btn sm" id="dl" download>تنزيل الملف</a></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div>
+        <h2 class="t">الصوت</h2>
+        <div class="vlist" id="voiceList" role="radiogroup" aria-label="اختيار الصوت"></div>
+      </div>
+      <div class="field">
+        <label for="speed">السرعة <span id="sv">1.0×</span></label>
+        <input id="speed" type="range" min="0.5" max="2" step="0.05" value="1">
+        <div class="hint"><span>أبطأ</span><span>أسرع</span></div>
+      </div>
+      <div class="field">
+        <label for="pitch">حدّة الصوت <span id="pv">0</span></label>
+        <input id="pitch" type="range" min="-8" max="8" step="0.5" value="0">
+        <div class="hint"><span>أغلظ</span><span>أحدّ</span></div>
+      </div>
+      <div class="field">
+        <label for="fmt">صيغة الملف</label>
+        <select id="fmt"><option value="mp3">MP3</option><option value="wav">WAV</option><option value="ogg">OGG</option></select>
+      </div>
+      <div class="card" style="padding:14px 16px">
+        <h2 class="t" style="margin:0">استهلاك هذا الشهر</h2>
+        <div class="meter"><i id="meterBar"></i></div>
+        <div class="count" id="usage"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="paneVoice" hidden style="padding:28px 0;border-inline:1px solid var(--line);min-height:calc(100vh - 64px)">
+    <div class="api">
+      <h2>صوتي</h2>
+      <p>أرسل تسجيلاً من 3 إلى 20 ثانية بصوتك أو سجّله هنا، فتقرأ فراسة النصوص <b>الفارسية</b> بنفس الصوت (الفارسية فقط حالياً، وللاستخدام غير التجاري). أفضل نتيجة: تسجيل نظيف بلا موسيقى أو ضجيج ومتحدث واحد.</p>
+      <div class="note">الصوت المُنشأ خاص بحسابك وحده. يمكن للحساب المجاني امتلاك <span id="vMax">2</span> صوتاً، ويمكنك حذفه متى شئت.</div>
+      <div class="card" style="padding:18px;display:grid;gap:12px">
+        <input class="input" id="vName" maxlength="40" placeholder="اسم الصوت (مثلاً: صوتي)" aria-label="اسم الصوت" style="font-size:16px;letter-spacing:0;text-align:start">
+        <div class="row">
+          <label class="btn" for="vFile" style="cursor:pointer">اختيار ملف صوتي</label>
+          <input type="file" id="vFile" accept="audio/*,video/mp4,video/webm" hidden>
+          <button class="btn" id="vRec" type="button">🎙 تسجيل بالميكروفون</button>
+          <span class="status" id="vRecTimer" aria-live="polite"></span>
+        </div>
+        <div id="vPicked" class="fine" style="margin:0"></div>
+        <audio id="vPreview" controls hidden></audio>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px"><input type="checkbox" id="vConsent" style="margin-top:6px"><span>أؤكد أن هذا صوتي أنا أو أن لدي إذن صريحاً من صاحب الصوت، ولن أستخدمه لانتحال هوية أحد أو خداع الآخرين.</span></label>
+        <div class="row"><button class="btn dark" id="vMake" type="button">إنشاء الصوت</button><span class="status" id="vStatus" role="status"></span></div>
+      </div>
+      <h3>أصواتي</h3>
+      <div class="card hist" id="vList"></div>
+    </div>
+  </div>
+  <div id="paneHistory" hidden style="padding:28px 0;border-inline:1px solid var(--line);min-height:calc(100vh - 64px)">
+    <div style="max-width:860px;margin:0 auto;padding:0 20px">
+      <h2 style="margin:0 0 16px;font-size:22px">السجل</h2>
+      <div class="card hist" id="histList"></div>
+    </div>
+  </div>
+  <div id="paneApi" hidden style="padding:28px 0;border-inline:1px solid var(--line);min-height:calc(100vh - 64px)">
+    <div class="api">
+      <h2>مفتاح API</h2>
+      <p>بمفتاح API يمكنك استخدام فراسة TTS داخل برنامجك أو موقعك أو روبوتك. يُحسب استهلاك المفتاح من الحصة الشهرية لحسابك.</p>
+      <div class="note contact" id="contactApi"></div>
+      <div class="card">
+        <div id="keyState"></div>
+        <div id="newKey" hidden>
+          <div class="note" style="margin-bottom:8px">يظهر هذا المفتاح مرة واحدة فقط. انسخه الآن واحفظه في مكان آمن ولا تشاركه مع أحد.</div>
+          <div class="keybox"><input class="input" id="keyVal" readonly aria-label="مفتاح API"><button class="btn dark" id="copyKey" type="button">نسخ</button></div>
+        </div>
+        <div class="row">
+          <button class="btn dark" id="mkKey" type="button">إنشاء مفتاح</button>
+          <button class="btn" id="rmKey" type="button" hidden>حذف المفتاح</button>
+          <span class="status" id="keyStatus" role="status"></span>
+        </div>
+        <div class="fine" style="margin:0">إنشاء مفتاح جديد يوقف المفتاح السابق.</div>
+      </div>
+      <h3>أمثلة</h3>
+      <pre class="code" id="exCurl"></pre>
+      <pre class="code" id="exPy"></pre>
+      <pre class="code" id="exJs"></pre>
+      <p class="fine" style="margin:0">المعاملات: <b dir="ltr">voice</b> (مثل <span dir="ltr" id="exVoices"></span>)، و<b dir="ltr">speed</b> من 0.5 إلى 2، و<b dir="ltr">pitch</b> من −8 إلى 8، و<b dir="ltr">format</b> أحد <span dir="ltr">mp3 / ogg / wav</span>. أرسل المفتاح في الترويسة <b dir="ltr">X-API-Key</b> فقط.</p>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">فراسة TTS · تحويل النص إلى كلام بالذكاء الاصطناعي · للتواصل عبر واتساب: <a href="https://wa.me/hadiataei" target="_blank" rel="noopener" dir="ltr">@hadiataei</a></div></footer>
+
+<!-- sign-in dialog -->
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <button class="x" id="dlgClose" aria-label="إغلاق">×</button>
+    <h2 id="dlgTitle">تسجيل الدخول</h2>
+    <p>سجّل الدخول بحسابك في فراسة (Google أو Apple). هو نفسه حساب farasa-iq.com؛ وإن لم يكن لديك حساب فسيُنشأ لك تلقائياً.</p>
+    <div class="social" id="social">
+      <div id="gbtn"></div>
+      <button type="button" class="sbtn apple" id="abtn" hidden>
+        <svg width="16" height="18" viewBox="0 0 170 200" aria-hidden="true"><path fill="currentColor" d="M150 106c0-26 21-38 22-39-12-17-31-20-37-20-16-2-31 9-39 9s-21-9-34-9C45 48 28 58 19 74c-19 33-5 82 14 109 9 13 20 28 34 27 14-1 19-9 35-9s21 9 35 8c15 0 24-13 33-26 10-15 14-29 15-30-1 0-28-11-28-41zM124 28c7-9 12-21 11-33-11 1-24 7-32 16-7 8-13 20-11 32 12 1 25-6 32-15z" transform="translate(-10 14) scale(.95)"/></svg>
+        المتابعة باستخدام Apple
+      </button>
+    </div>
+    <div class="status err" id="e1" role="alert" style="margin-top:10px;text-align:center"></div>
+    <div class="note" id="noSocial" hidden>تسجيل الدخول غير مفعّل بعد على هذا الموقع. حاول لاحقاً.</div>
+    <p class="fine" style="text-align:center;margin-bottom:0">بالمتابعة يُستخدم حساب فراسة لتسجيل دخولك فقط.</p>
+  </div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const n9 = n => Number(n).toLocaleString("en-US");
+const WA_URL = "https://wa.me/hadiataei", WA_ID = "@hadiataei";
+const WA_ICON = `<svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.6L3 29l7-1.8c1.8 1 3.8 1.5 6 1.5 7 0 12.7-5.7 12.7-12.7C28.7 8.7 23 3 16 3zm0 23.3c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4a10.4 10.4 0 1 1 9 5zm5.7-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-1.9-.9-3.1-1.7-4.3-3.8-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.1.9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.2-.3-.2-.6-.4z"/></svg>`;
+const waBtn = (msg) => `<a class="btn wa sm" href="${WA_URL}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WA_ICON}<span>تواصل عبر واتساب</span></a>`;
+const VOICE_AR = {
+  "kokoro-af_heart":["هارت","أنثى · إنجليزية أمريكية","#e86a92,#f7b267"],
+  "kokoro-af_bella":["بيلا","أنثى · إنجليزية أمريكية","#8e6bd8,#e0a3f0"],
+  "kokoro-af_nicole":["نيكول","أنثى · أمريكية، هادئة","#35a29f,#a8e0c9"],
+  "kokoro-am_michael":["مايكل","ذكر · إنجليزية أمريكية","#2f6fd6,#7fc4fd"],
+  "kokoro-am_adam":["آدم","ذكر · أمريكية، عميق","#3b3f58,#8c92b8"],
+  "kokoro-bf_emma":["إيما","أنثى · إنجليزية بريطانية","#d9534f,#f4a6a1"],
+  "kokoro-bm_george":["جورج","ذكر · إنجليزية بريطانية","#56764b,#b6d79a"],
+  "fa-1":["سارة","أنثى · فارسية","#c2410c,#fdba74"],
+  "fa-2":["آرمان","ذكر · فارسية","#0f766e,#5eead4"],
+  "fa-3":["مهسا","فارسية، ناعمة","#7c3aed,#c4b5fd"],
+};
+const SAMPLES = [
+  ["ترحيب","Welcome to Farasa TTS. Type something here, and hear it spoken in a natural voice."],
+  ["قصة","Once upon a time, in a quiet village by the sea, there lived a clockmaker who could hear the stories hidden inside every tick."],
+  ["تعليم","In this lesson, we will learn how a neural network turns raw numbers into meaningful predictions, one layer at a time."],
+  ["إعلان","Fresh, fast, and made for you. Discover the new way to bring your words to life."],
+  ["فارسي","به فراسه خوش آمدید. متن خود را بنویسید و صدای آن را بشنوید."],
+];
+const ERR = {401:"انتهت جلستك. سجّل الدخول من جديد.",403:"هذا الصوت غير متاح لحسابك.",
+  413:"النص أطول من الحد المسموح.",422:"النص فارغ أو غير صالح.",
+  503:"الخادم مشغول. حاول بعد ثوانٍ.",500:"حدث خطأ. حاول مرة أخرى."};
+
+let me = null, voices = [], voice = "", tab = "studio";
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  let j = null; try { j = await r.clone().json(); } catch (e) {}
+  return { r, j };
+}
+function errText(r, j) {
+  const s = r.status, contact = ` للاستخدام الأكبر تواصل معنا على واتساب: ${WA_ID}`;
+  if (s === 413) return `النص أطول من ${n9(me && me.max_chars || 300)} حرفاً؛ اختصره.` + contact;
+  if (s === 429) {
+    const wait = +(r.headers.get("retry-after") || 0);
+    return (wait >= 3600 ? "انتهت حصتك الشهرية." : `يمكنك إنشاء صوت جديد واحد في الدقيقة. حاول بعد ${wait || 30} ثانية.`) + contact;
+  }
+  return ERR[s] || "تعذّر تنفيذ الطلب.";
+}
+
+/* ---------- voices ---------- */
+function voiceHtml(v, checked) {
+  const mine = myVoices.find(x => x.voice === v);
+  const f = mine ? [esc(mine.name), "صوتي · فارسية", "#444,#aaa"] : VOICE_AR[v] || [v.replace("kokoro-", ""), "", "#888,#ccc"];
+  return `<button type="button" class="voice" role="radio" aria-checked="${checked}" data-v="${v}">
+    <span class="av" style="background:linear-gradient(135deg,${f[2]})"></span>
+    <span><b>${f[0]}</b><small>${f[1]}</small></span><span class="tick">✓</span></button>`;
+}
+let myVoices = [];                                   // the user's own cloned voices (private; Persian engine)
+const isFa = v => v.startsWith("fa-") || v.startsWith("my-");
+const ordered = vs => [...myVoices.map(x => x.voice), ...vs.filter(v => !isFa(v)), ...vs.filter(isFa)];   // mine, English, then Persian
+function renderVoices() {
+  $("voiceList").innerHTML = ordered(voices).map(v => voiceHtml(v, v === voice)).join("");
+  $("demoVoices").innerHTML = ordered(voices).filter(v => !v.startsWith("my-")).map(v => voiceHtml(v, false)).join("");
+}
+/* text language: Latin = English voices, Persian letters = Persian voices, other Arabic script = not supported yet */
+function textLang(t) {
+  const latin = (t.match(/[A-Za-z]/g) || []).length, arab = (t.match(/[؀-ۿ]/g) || []).length;
+  if (!latin && !arab) return null;
+  if (latin >= arab) return "en";
+  return /[پچژگکی]/.test(t) ? "fa" : "ar";
+}
+let lastLang = null;
+function followLanguage() {
+  const lang = textLang($("text").value);
+  const note = $("langNote");
+  note.classList.toggle("warn", lang === "ar");
+  note.textContent = lang === "ar" ? "يبدو أن النص عربي. العربية غير مدعومة بعد؛ اكتب بالإنجليزية أو الفارسية للحصول على نتيجة صحيحة."
+    : "الأصوات المتاحة: الإنجليزية والفارسية. العربية غير مدعومة بعد. عند كتابة النص يُختار الصوت المناسب للغته.";
+  if (!lang || lang === "ar" || lang === lastLang) return;
+  lastLang = lang;
+  if ((lang === "fa") !== isFa(voice)) {
+    const pick = voices.find(v => isFa(v) === (lang === "fa"));
+    if (pick) { voice = pick; renderVoices(); }
+  }
+}
+$("voiceList").addEventListener("click", e => {
+  const b = e.target.closest(".voice"); if (!b) return;
+  voice = b.dataset.v; renderVoices();
+});
+$("demoVoices").addEventListener("click", e => { if (e.target.closest(".voice")) openLogin(); });
+
+/* ---------- view ---------- */
+function setTab(t) {
+  tab = t;
+  $("paneStudio").hidden = t !== "studio"; $("paneVoice").hidden = t !== "voice"; $("paneHistory").hidden = t !== "history"; $("paneApi").hidden = t !== "api";
+  document.querySelectorAll("#nav button").forEach(b => { if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  if (t === "history") loadHistory();
+  if (t === "voice") loadMyVoices();
+  if (t === "api") loadApiKey();
+}
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+function render() {
+  const on = !!me;
+  $("landing").hidden = on; $("studio").hidden = !on; $("nav").hidden = !on;
+  $("guest").hidden = on; $("user").hidden = !on; $("spacer").hidden = on;
+  if (on) { $("uname").textContent = me.name || me.phone; updateUsage(); updateCount(); setTab(tab); if (tab !== "voice") loadMyVoices(); }
+}
+function updateUsage() {
+  if (!me) return;
+  const q = me.quota, u = me.month_chars;
+  $("meterBar").style.width = q ? Math.min(100, u / q * 100) + "%" : "0";
+  $("usage").textContent = q ? `${n9(u)} من ${n9(q)} حرف` : `${n9(u)} حرف (بدون حد)`;
+}
+function updateCount() {
+  const n = $("text").value.length, max = me && me.max_chars ? me.max_chars : 5000;
+  $("count").textContent = `${n9(n)} / ${n9(max)}`;
+  $("count").classList.toggle("over", n > max);
+}
+$("text").addEventListener("input", () => { updateCount(); followLanguage(); });
+$("samples").innerHTML = SAMPLES.map((s, i) => `<button type="button" class="chip" data-i="${i}">${s[0]}</button>`).join("");
+$("samples").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  $("text").value = SAMPLES[b.dataset.i][1]; updateCount(); followLanguage();
+});
+$("speed").oninput = () => $("sv").textContent = (+$("speed").value).toFixed(2).replace(/0$/, "") + "×";
+$("pitch").oninput = () => { const v = +$("pitch").value; $("pv").textContent = (v > 0 ? "+" : "") + v; };
+
+/* ---------- generate ---------- */
+let lastUrl = null;
+function status(msg, cls) { $("status").textContent = msg || ""; $("status").className = "status " + (cls || ""); }
+$("go").onclick = async () => {
+  const text = $("text").value.trim();
+  if (!text) { status("اكتب نصاً أولاً.", "err"); return; }
+  const fmt = $("fmt").value;
+  $("go").disabled = true; status("جارٍ إنشاء الصوت…");
+  const t0 = performance.now();
+  try {
+    const r = await fetch("/tts", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, voice, speed: +$("speed").value, pitch: +$("pitch").value, format: fmt }) });
+    if (!r.ok) { let j = null; try { j = await r.json(); } catch (e) {}
+      if (r.status === 401) { me = null; render(); }
+      throw new Error(errText(r, j)); }
+    const blob = await r.blob();
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = URL.createObjectURL(blob);
+    $("player").src = lastUrl; $("dl").href = lastUrl; $("dl").download = "farasa-tts." + fmt;
+    $("playerBox").hidden = false; $("player").play().catch(() => {});
+    status(`تم (${((performance.now() - t0) / 1000).toFixed(1)} ثانية)`, "ok");
+    refreshMe();
+  } catch (e) { status(e.message || "تعذّر الاتصال بالخادم.", "err"); }
+  $("go").disabled = false;
+};
+async function refreshMe() {
+  const { r, j } = await api("/auth/me");
+  if (r.ok) { me = j; updateUsage(); updateCount(); if (tab === "history") loadHistory(); }
+}
+
+/* ---------- my voice (cloning from a recording) ---------- */
+let vBlob = null, rec = null, recTimer = null, recChunks = [];
+const vStatus = (m, cls) => { $("vStatus").textContent = m || ""; $("vStatus").className = "status " + (cls || ""); };
+const VERR = {409:"وصلت إلى الحد الأقصى من الأصوات. احذف صوتاً أولاً.",413:"الملف أكبر من 8 ميغابايت.",422:"التسجيل غير صالح أو قصير جداً (3 ثوانٍ على الأقل).",429:"محاولات كثيرة. حاول بعد قليل."};
+async function loadMyVoices() {
+  const { r, j } = await api("/me/voices");
+  if (!r.ok) return;
+  myVoices = j.voices.filter(x => x.lang === "fa"); $("vMax").textContent = n9(j.max); renderVoices();
+  $("vList").innerHTML = myVoices.length ? myVoices.map(x => `<div class="h-row"><div class="h-text">${esc(x.name)}</div>
+      <div class="h-meta">${n9(x.secs)} ثانية</div>
+      <button class="btn sm" data-use="${x.voice}">استخدام</button>${x.own ? `<button class="btn sm" data-del="${x.id}">حذف</button>` : ""}</div>`).join("")
+    : `<div class="empty">لم تنشئ أي صوت بعد.</div>`;
+}
+$("vList").addEventListener("click", async e => {
+  const u = e.target.closest("[data-use]"), d = e.target.closest("[data-del]");
+  if (u) { voice = u.dataset.use; renderVoices(); setTab("studio"); }
+  if (d && confirm("حذف هذا الصوت؟")) { await api(`/me/voices/${d.dataset.del}/delete`, { method: "POST" }); if (voice === "my-" + d.dataset.del) voice = voices.find(x => !isFa(x)) || voices[0]; await loadMyVoices(); }
+});
+function pick(blob, label) { vBlob = blob; $("vPicked").textContent = label; $("vPreview").src = URL.createObjectURL(blob); $("vPreview").hidden = false; }
+$("vFile").onchange = e => { const f = e.target.files[0]; if (f) pick(f, `ملف: ${f.name}`); };
+$("vRec").onclick = async () => {
+  if (rec) { rec.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    rec = new MediaRecorder(stream); recChunks = []; let sec = 0;
+    rec.ondataavailable = ev => recChunks.push(ev.data);
+    rec.onstop = () => { clearInterval(recTimer); stream.getTracks().forEach(t => t.stop()); $("vRec").textContent = "🎙 تسجيل بالميكروفون"; $("vRecTimer").textContent = "";
+      pick(new Blob(recChunks, { type: rec.mimeType || "audio/webm" }), "تسجيل الميكروفون"); rec = null; };
+    rec.start(); $("vRec").textContent = "■ إيقاف التسجيل";
+    recTimer = setInterval(() => { sec++; $("vRecTimer").textContent = `${sec} ثانية`; if (sec >= 20) rec.stop(); }, 1000);
+  } catch (err) { vStatus("تعذّر الوصول إلى الميكروفون. يمكنك اختيار ملف صوتي بدلاً من ذلك.", "err"); }
+};
+$("vMake").onclick = async () => {
+  vStatus("");
+  if (!vBlob) { vStatus("اختر ملفاً صوتياً أو سجّل أولاً.", "err"); return; }
+  if (!$("vName").value.trim()) { vStatus("اكتب اسماً للصوت.", "err"); return; }
+  if (!$("vConsent").checked) { vStatus("يجب تأكيد أن الصوت صوتك أو لديك إذن صاحبه.", "err"); return; }
+  $("vMake").disabled = true; vStatus("جارٍ إنشاء الصوت…");
+  const q = new URLSearchParams({ name: $("vName").value.trim(), lang: "fa", consent: "1" });
+  const { r, j } = await api("/me/voices?" + q, { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: vBlob });
+  $("vMake").disabled = false;
+  if (!r.ok) { vStatus(VERR[r.status] || "تعذّر إنشاء الصوت.", "err"); return; }
+  vStatus("تم إنشاء الصوت. اخترته الآن في «تحويل النص إلى كلام».", "ok");
+  vBlob = null; $("vPicked").textContent = ""; $("vPreview").hidden = true; $("vName").value = ""; $("vConsent").checked = false; $("vFile").value = "";
+  await loadMyVoices(); voice = j.voice; renderVoices();
+};
+
+/* ---------- history ---------- */
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+async function loadHistory() {
+  const { r, j } = await api("/me/history");
+  const el = $("histList");
+  if (!r.ok || !j.items.length) { el.innerHTML = `<div class="empty">لم تنشئ أي صوت بعد.</div>`; return; }
+  const fmtDate = ts => new Date(ts * 1000).toLocaleString("ar", { dateStyle: "medium", timeStyle: "short" });
+  el.innerHTML = j.items.map((it, i) => {
+    const f = VOICE_AR[it.voice];
+    return `<div class="h-row"><div class="h-text" title="${esc(it.text)}">${esc(it.text)}</div>
+      <div class="h-meta">${f ? f[0] : esc(it.voice)} · ${n9(it.chars)} حرف<br>${fmtDate(it.ts)}</div>
+      <button class="btn sm" data-i="${i}">استخدام مجدداً</button></div>`;
+  }).join("");
+  el._items = j.items;
+}
+$("histList").addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const it = $("histList")._items[b.dataset.i];
+  $("text").value = it.text; voice = it.voice; $("speed").value = it.speed; $("pitch").value = it.pitch; $("fmt").value = it.format;
+  $("speed").oninput(); $("pitch").oninput(); renderVoices(); updateCount(); setTab("studio");
+});
+
+/* ---------- sign-in (Google / Apple) ---------- */
+const dlg = $("dlg");
+let cfg = null, socialReady = false;
+const loadScript = src => new Promise((ok, fail) => { const s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
+async function finishLogin(path, body) {
+  $("e1").textContent = "";
+  const { r, j } = await api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) { $("e1").textContent = r.status === 429 ? "محاولات كثيرة. حاول بعد قليل." : "تعذّر تسجيل الدخول. حاول مرة أخرى."; return; }
+  me = j; dlg.close(); render();
+}
+async function initSocial() {
+  if (socialReady) return; socialReady = true;
+  const { j } = await api("/auth/config"); cfg = j || {};
+  $("noSocial").hidden = !!(cfg.google || cfg.apple);
+  if (cfg.google) {
+    try {
+      await loadScript("https://accounts.google.com/gsi/client");
+      google.accounts.id.initialize({ client_id: cfg.google, callback: r => finishLogin("/auth/google", { credential: r.credential }), ux_mode: "popup" });
+      google.accounts.id.renderButton($("gbtn"), { theme: "outline", size: "large", shape: "pill", width: 300, text: "continue_with", locale: "ar" });
+    } catch (e) { $("e1").textContent = "تعذّر تحميل تسجيل الدخول عبر Google."; }
+  }
+  if (cfg.apple) {
+    try {
+      await loadScript("https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js");
+      AppleID.auth.init({ clientId: cfg.apple, scope: "name email", redirectURI: location.origin + "/", usePopup: true });
+      $("abtn").hidden = false;
+      $("abtn").onclick = async () => {
+        try { const d = await AppleID.auth.signIn(); await finishLogin("/auth/apple", { id_token: d.authorization.id_token }); }
+        catch (e) { if (!e || e.error !== "popup_closed_by_user") $("e1").textContent = "تعذّر تسجيل الدخول عبر Apple."; }
+      };
+    } catch (e) { $("e1").textContent = "تعذّر تحميل تسجيل الدخول عبر Apple."; }
+  }
+}
+function openLogin() { $("e1").textContent = ""; dlg.showModal(); initSocial(); }
+document.querySelectorAll("[data-login]").forEach(b => b.onclick = openLogin);
+$("dlgClose").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+$("logout").onclick = async () => { await api("/auth/logout", { method: "POST" }); me = null; myVoices = []; if (voice.startsWith("my-")) voice = voices.find(x => !isFa(x)) || voices[0]; renderVoices(); render(); };
+
+/* ---------- API key ---------- */
+function showExamples(key) {
+  const K = key || "YOUR_API_KEY", base = location.origin, v = voices.find(x => !isFa(x)) || voices[0] || "kokoro-af_heart";
+  $("exCurl").textContent = `curl -X POST ${base}/tts \\\n  -H "X-API-Key: ${K}" -H "Content-Type: application/json" \\\n  -d '{"text":"Welcome to Farasa TTS","voice":"${v}","format":"mp3"}' \\\n  -o speech.mp3`;
+  $("exPy").textContent = `import requests\n\nr = requests.post("${base}/tts",\n    headers={"X-API-Key": "${K}"},\n    json={"text": "Welcome to Farasa TTS", "voice": "${v}", "format": "mp3"})\nr.raise_for_status()\nopen("speech.mp3", "wb").write(r.content)`;
+  $("exJs").textContent = `const r = await fetch("${base}/tts", {\n  method: "POST",\n  headers: { "X-API-Key": "${K}", "Content-Type": "application/json" },\n  body: JSON.stringify({ text: "Welcome to Farasa TTS", voice: "${v}", format: "mp3" }),\n});\nconst audio = await r.blob();   // audio/mpeg`;
+  $("exVoices").textContent = voices.join(", ");
+}
+function keyView(info) {
+  $("keyState").innerHTML = info.exists
+    ? `المفتاح الفعّال: <b dir="ltr">nv_••••••••${info.last4}</b> <span class="fine">· أُنشئ في ${new Date(info.created * 1000).toLocaleDateString("ar")}</span>`
+    : "لم تنشئ مفتاحاً بعد.";
+  $("mkKey").textContent = info.exists ? "إنشاء مفتاح جديد" : "إنشاء مفتاح";
+  $("rmKey").hidden = !info.exists;
+}
+async function loadApiKey() {
+  showExamples("");
+  const { r, j } = await api("/me/api-key");
+  if (r.ok) keyView(j);
+}
+$("mkKey").onclick = async () => {
+  if ($("rmKey").hidden === false && !confirm("سيتوقف المفتاح الحالي ويجب وضع المفتاح الجديد في برنامجك. هل تريد المتابعة؟")) return;
+  $("keyStatus").textContent = ""; $("mkKey").disabled = true;
+  const { r, j } = await api("/me/api-key", { method: "POST" });
+  $("mkKey").disabled = false;
+  if (!r.ok) { $("keyStatus").textContent = errText(r, j); return; }
+  $("keyVal").value = j.key; $("newKey").hidden = false; keyView(j); showExamples(j.key);
+};
+$("rmKey").onclick = async () => {
+  if (!confirm("حذف المفتاح؟ ستتوقف البرامج التي تستخدمه عن العمل.")) return;
+  const { r } = await api("/me/api-key/revoke", { method: "POST" });
+  if (r.ok) { $("newKey").hidden = true; $("keyVal").value = ""; keyView({ exists: false }); showExamples(""); }
+};
+$("copyKey").onclick = async () => {
+  try { await navigator.clipboard.writeText($("keyVal").value); $("keyStatus").textContent = "تم النسخ."; }
+  catch (e) { $("keyVal").select(); $("keyStatus").textContent = "تم تحديد المفتاح؛ انسخه بـ Ctrl+C."; }
+};
+
+/* ---------- start ---------- */
+(async function init() {
+  try {
+    const { j } = await api("/voices");
+    if (j) { voices = j.voices; voice = (voices.find(v => !isFa(v)) || voices[0]); }
+  } catch (e) {}
+  const contactHtml = `تحتاج استخداماً أكبر؟ للنصوص الأطول أو عدد أكبر في الدقيقة أو مفتاح API صالح <b>لشهر أو سنة</b> تواصل معنا على واتساب (<span dir="ltr">${WA_ID}</span>):<div style="margin-top:8px">${waBtn("مرحباً، أريد معلومات عن الخطة المميّزة في فراسة TTS")}</div><small>الأصوات الفارسية للاستخدام غير التجاري فقط.</small>`;
+  ["contactStudio", "contactApi", "contactLanding"].forEach(id => { if ($(id)) $(id).innerHTML = contactHtml; });
+  renderVoices();
+  const { r, j } = await api("/auth/me");
+  if (r.ok) me = j;
+  render();
+  if (!me && location.hash === "#login") openLogin();
+})();
+</script>
+</body>
+</html>
