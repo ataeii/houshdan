@@ -33,7 +33,7 @@ CTA = '<p><a class="btn dark" href="/text-to-speech#login">شروع رایگان
 VOICES_TABLE = """<table><tr><th>نام</th><th>شناسه در API</th><th>جنسیت و لهجه</th></tr>
 <tr><td>سارا</td><td><code>fa-1</code></td><td>زن · فارسی</td></tr>
 <tr><td>آرمان</td><td><code>fa-2</code></td><td>مرد · فارسی</td></tr>
-<tr><td>مهسا</td><td><code>fa-3</code></td><td>فارسی، ملایم</td></tr>
+<tr><td>امیر</td><td><code>fa-3</code></td><td>مرد · فارسی، ملایم</td></tr>
 <tr><td>هارت</td><td><code>kokoro-af_heart</code></td><td>زن · انگلیسی آمریکایی</td></tr>
 <tr><td>بلا</td><td><code>kokoro-af_bella</code></td><td>زن · انگلیسی آمریکایی</td></tr>
 <tr><td>نیکول</td><td><code>kokoro-af_nicole</code></td><td>زن · انگلیسی آمریکایی، آرام</td></tr>
@@ -53,7 +53,7 @@ PAGES = {
 <p>زبان فارسی بدون واکه‌های کوتاه (َ ِ ُ) نوشته می‌شود؛ برای مثال «کتاب» و «کتابِ» یکسان نوشته می‌شوند. برای همین، پیش از ساخت صدا، یک مدل هوش مصنوعی تلفظ هر واژه را از روی جمله مشخص می‌کند (از جمله کسره‌ی اضافه، مثل «دانشگاهِ تهران») و بعد مدل صدا آن را می‌خواند. نتیجه برای متن‌های روزمره روان است.</p>
 <h2>صداهای فارسی هوشدان</h2>
 <table><tr><th>نام</th><th>شناسه در API</th><th>توضیح</th></tr>
-<tr><td>سارا</td><td><code>fa-1</code></td><td>زن</td></tr><tr><td>آرمان</td><td><code>fa-2</code></td><td>مرد</td></tr><tr><td>مهسا</td><td><code>fa-3</code></td><td>ملایم</td></tr></table>
+<tr><td>سارا</td><td><code>fa-1</code></td><td>زن</td></tr><tr><td>آرمان</td><td><code>fa-2</code></td><td>مرد</td></tr><tr><td>امیر</td><td><code>fa-3</code></td><td>مرد، ملایم</td></tr></table>
 <p>سرعت گفتار را از نیم‌برابر تا دو برابر تنظیم کنید، زیر و بمی را تغییر دهید و خروجی را به‌صورت MP3، OGG یا WAV بگیرید.</p>
 <h2>نکته‌هایی برای تلفظ بهتر</h2>
 <ul>

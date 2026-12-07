@@ -179,7 +179,7 @@ The cookie session works for POST requests only; API customers keep using `X-API
 
 ## 11. Farsi voices (tts-fa container)
 
-Voices `fa-1` (female), `fa-2` (male), `fa-3` run in a separate container (`Dockerfile.fa`, `fa/`): Pocket-TTS Farsi v2
+Voices `fa-1` (female), `fa-2` (male), `fa-3` (male) run in a separate container (`Dockerfile.fa`, `fa/`): Pocket-TTS Farsi v2
 with the GE2PE neural pronunciation model (it writes the short vowels the Persian script leaves out). The main service
 sends `{text, voice}` to `http://tts-fa:8081/synth` (`FA_URL`) and does caching, quota, speed, pitch and encoding as usual.
 Enable by adding `fa-1,fa-2,fa-3` to `VOICES`. About 0.9 GB RAM, ~0.7x real time on 2 CPU cores.
