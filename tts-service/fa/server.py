@@ -5,19 +5,24 @@ from collections import OrderedDict
 from pathlib import Path
 
 import numpy as np
+import soundfile as sf
 import torch
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import Response
 from pydantic import BaseModel
 
-from textutil import chunk_words, split_lexicon, split_sentences
+from audioutil import tighten, voiced_seconds
+from textutil import chunk_words, fix_phonemes, split_lexicon, split_sentences
 
 MODELS = Path(os.getenv("MODELS_DIR", "/opt/models"))
 TTS_DIR, G2P_DIR = MODELS / "pocket-tts-farsi-v2", MODELS / "ge2pe"
 EXTRA_VOICES = Path(os.getenv("FA_VOICES_DIR", "/fa-voices"))        # optional: your own prompt clips
 VOICES = dict(p.split("=", 1) for p in os.getenv(
     "FA_VOICES", "fa-1=prompt_short_sentence.wav,fa-2=prompt_news_paragraph.wav,fa-3=prompt_hello.wav").split(","))
+# Voices whose prompt clip is mostly silence: cut the silence first, or they drop words and pause a lot.
+TRIM_PROMPTS = os.getenv("FA_TRIM_PROMPTS", "fa-3").split(",")
 MAX_CHARS = int(os.getenv("FA_MAX_CHARS", "1500"))
+MIN_VOICED_PER_TOKEN = 0.11          # seconds of sound per token; less means words are missing
 torch.set_num_threads(int(os.getenv("FA_THREADS", "2")))
 log = logging.getLogger("tts-fa")
 logging.basicConfig(level="INFO", format="%(asctime)s %(levelname)s %(message)s")
@@ -43,8 +48,17 @@ def load():
     for name, f in VOICES.items():
         p = EXTRA_VOICES / f
         p = p if p.exists() else TTS_DIR / "samples" / f
-        S["state"][name] = S["tts"].get_state_for_audio_prompt(str(p))
+        S["state"][name] = trimmed_state(p) if name in TRIM_PROMPTS else S["tts"].get_state_for_audio_prompt(str(p))
     log.info("loaded in %.1fs, voices=%s", time.time() - t, list(VOICES))
+
+
+def trimmed_state(path: Path):
+    """Voice state of a prompt clip with its silence removed."""
+    a, sr = sf.read(str(path), dtype="float32")
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "prompt.wav"
+        sf.write(str(p), tighten(a if a.ndim == 1 else a.mean(1), sr), sr, subtype="PCM_16")
+        return S["tts"].get_state_for_audio_prompt(str(p))
 
 
 def phonemise(text: str) -> str:
@@ -54,21 +68,30 @@ def phonemise(text: str) -> str:
     enc = S["tok"]([text], add_special_tokens=False, return_tensors="pt")
     with torch.no_grad():
         out = S["g2p"].generate(**enc, num_beams=5, max_length=512, early_stopping=True)
-    return S["tok"].batch_decode(out, skip_special_tokens=True)[0].strip().translate(_TO_PH).replace("1", "")
+    return fix_phonemes(S["tok"].batch_decode(out, skip_special_tokens=True)[0].strip().translate(_TO_PH).replace("1", ""))
 
 
 def count_tokens(ph: str) -> int:
     return len(S["sp"].encode(ph))
 
 
-def speak(state, ph: str) -> np.ndarray:
-    sr, cap = S["tts"].sample_rate, count_tokens(ph) / 3.0 + 2.0
-    a = None
-    for _ in range(3):                                   # a runaway (never ends) is retried, as the model card advises
-        a = S["tts"].generate_audio(state, ph).numpy().reshape(-1)
-        if len(a) / sr <= cap:
-            break
-    return a
+def speak(state, ph: str, split: bool = True) -> np.ndarray:
+    """Audio for one chunk. The model sometimes never ends, or returns (almost) silence: retry, then try halves."""
+    sr, tok = S["tts"].sample_rate, count_tokens(ph)
+    cap, tries = tok / 3.0 + 2.0, []
+    for _ in range(3):
+        raw = S["tts"].generate_audio(state, ph).numpy().reshape(-1)
+        a = tighten(raw, sr)
+        ended, voiced = len(raw) / sr <= cap, voiced_seconds(a, sr)
+        if ended and voiced >= MIN_VOICED_PER_TOKEN * tok:
+            return a
+        tries.append((ended, voiced, a))
+    words = ph.split()
+    log.warning("bad audio after 3 tries (%d tokens), %s", tok, "splitting" if split and len(words) > 1 else "keeping the best")
+    if split and len(words) > 1:
+        mid = len(words) // 2
+        return np.concatenate([speak(state, " ".join(words[:mid]), False), speak(state, " ".join(words[mid:]), False)])
+    return max(tries, key=lambda t: t[:2])[2]
 
 
 _ref_states: "OrderedDict[str, object]" = OrderedDict()      # sha256 of the recording -> voice state (small LRU)

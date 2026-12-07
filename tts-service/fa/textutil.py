@@ -23,17 +23,34 @@ def split_lexicon(sentence: str) -> list[tuple[str, str]]:
     return out
 
 
+# A pause right after these sounds broken: they belong to the next word. A final "e" is usually the ezafe (qeymate monAseb).
+_NO_BREAK_AFTER = {"va", "bA", "dar", "tA", "az", "bar", "yek", "?in", "?An", "har"}
+# Whole-word phoneme mistakes of the pronunciation model -> correct form.
+PH_FIXES = {"mesleye": "mesle"}
+
+
+def fix_phonemes(phonemes: str) -> str:
+    return " ".join(PH_FIXES.get(w, w) for w in phonemes.split())
+
+
+def _can_break(prev: str, nxt: str) -> bool:
+    return not (prev.endswith("e") or prev in _NO_BREAK_AFTER) and nxt != "rA"
+
+
 def chunk_words(phonemes: str, count_tokens, budget: int = 16) -> list[str]:
-    """Split a phoneme string at word boundaries so each piece has at most `budget` model tokens.
+    """Split a phoneme string at word boundaries so each piece has at most `budget` model tokens, preferring
+    places where a short pause sounds natural.
     (The model was trained on ~11-token utterances and runs away above ~20.)"""
-    chunks, cur = [], []
-    for w in phonemes.split():
-        if cur and count_tokens(" ".join(cur + [w])) > budget:
-            chunks.append(" ".join(cur))
-            cur = []
-        cur.append(w)
-    if cur:
-        chunks.append(" ".join(cur))
+    chunks, words = [], phonemes.split()
+    while words:
+        n = 1
+        while n < len(words) and count_tokens(" ".join(words[:n + 1])) <= budget:
+            n += 1
+        if n < len(words):                              # must cut: take the last natural place, if not too early
+            n = next((i for i in range(n, 0, -1) if _can_break(words[i - 1], words[i])
+                      and count_tokens(" ".join(words[:i])) >= budget // 4), n)
+        chunks.append(" ".join(words[:n]))
+        words = words[n:]
     return chunks
 
 
