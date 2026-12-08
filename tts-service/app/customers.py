@@ -145,6 +145,13 @@ def charge(c: Customer, chars: int, synthesized: bool) -> bool:
     return True
 
 
+def refund(c: Customer, chars: int, month: str) -> None:
+    """Undo a charge() for a request that delivered no audio."""
+    with _lock:
+        _db().execute("UPDATE usage SET chars=MAX(chars-?,0), requests=MAX(requests-1,0) WHERE key_id=? AND month=?",
+                      (chars, c.key_id, month))
+
+
 # ------------------------------------------------------------------ admin API helpers
 def list_all() -> list[dict]:
     m = month_now()

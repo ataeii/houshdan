@@ -312,7 +312,8 @@ def check_key(request: Request, x_api_key: Optional[str] = Header(default=None),
     return c
 
 
-def rate_limit(cid: str, limit: int, contact: bool = False):
+def rate_limit(cid: str, limit: int, contact: bool = False) -> float:
+    """Takes one of this minute's turns (or answers 429). Returns its time stamp, to give the turn back."""
     now = time.time()
     q = hits[cid]
     while q and now - q[0] > 60:
@@ -324,6 +325,7 @@ def rate_limit(cid: str, limit: int, contact: bool = False):
                                  + (f" برای استفاده‌ی بیشتر با {CONTACT_PHONE} تماس بگیرید." if contact else ""),
                             headers={"Retry-After": str(wait)})
     q.append(now)
+    return now
 
 
 def clean_text(text: str, limit: int = 0) -> str:
@@ -352,7 +354,6 @@ def char_limit(cust) -> int:
 
 
 async def make_audio(req: TTSRequest, request: Request, cust):
-    global waiting
     try:
         text = clean_text(req.text, char_limit(cust))
     except HTTPException as e:
@@ -371,10 +372,21 @@ async def make_audio(req: TTSRequest, request: Request, cust):
         raise HTTPException(404, f"Unknown voice '{voice}'. See /voices")
     elif allowed and voice not in allowed:
         raise HTTPException(403, f"Your key cannot use voice '{voice}'")
+    month = customers.month_now()
     if cust is not LEGACY and not customers.charge(cust, len(text), False):
         raise HTTPException(429, "Monthly character quota exceeded" + (
             f" | سهمیه‌ی ماهانه‌ی شما تمام شده است. برای استفاده‌ی بیشتر با {CONTACT_PHONE} تماس بگیرید." if cust.free else ""),
             headers={"Retry-After": "3600"})
+    try:                                                # the quota is reserved above, so parallel requests cannot exceed it
+        return await _deliver(req, request, cust, voice, text, custom)
+    except BaseException:                               # refused or failed: no audio, so give the characters back
+        if cust is not LEGACY:
+            customers.refund(cust, len(text), month)
+        raise
+
+
+async def _deliver(req: TTSRequest, request: Request, cust, voice: str, text: str, custom):
+    global waiting
     path = _cache_path(voice, text, req.speed, req.format, req.pitch)
     headers = {"Cache-Control": "public, max-age=2592000, immutable"}
 
@@ -388,15 +400,17 @@ async def make_audio(req: TTSRequest, request: Request, cust):
         await asyncio.shield(inflight[key])
         return FileResponse(path, media_type=MEDIA[req.format], headers={**headers, "X-Cache": "WAIT"})
 
+    if waiting >= MAX_QUEUE:                            # checked first: a "busy" answer must not use up a turn
+        raise HTTPException(503, "Server is busy, try again shortly", headers={"Retry-After": "5"})
     if cust is LEGACY:                                  # 3) new synthesis
-        rate_limit(client_id(request), RATE_PER_MIN)
+        turn_id = client_id(request)
+        turn = rate_limit(turn_id, RATE_PER_MIN)
     else:
         limit = cust.rate_per_min                           # paid keys: the limit set in /admin
         if cust.free and MAX_SYNTH_PER_MIN > 0:             # free accounts: hard cap
             limit = min(limit, MAX_SYNTH_PER_MIN)
-        rate_limit(cust.key_id, limit, contact=cust.free)
-    if waiting >= MAX_QUEUE:
-        raise HTTPException(503, "Server is busy, try again shortly", headers={"Retry-After": "5"})
+        turn_id = cust.key_id
+        turn = rate_limit(turn_id, limit, contact=cust.free)
 
     fut = asyncio.get_running_loop().create_future()
     inflight[key] = fut
@@ -419,6 +433,8 @@ async def make_audio(req: TTSRequest, request: Request, cust):
         fut.set_exception(e)
         fut.exception()  # mark retrieved
         log.exception("synthesis failed")
+        if turn in hits[turn_id]:                       # our failure: the user can try again right away
+            hits[turn_id].remove(turn)
         raise HTTPException(500, "Could not make audio") from e
     finally:
         waiting -= 1

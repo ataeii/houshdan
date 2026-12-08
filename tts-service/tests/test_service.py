@@ -254,6 +254,32 @@ def test_free_tier_caps_and_paid_keys_are_not_capped(monkeypatch):
         assert c.post("/tts", json={"text": "Admin two", "voice": "en_US-test"}, headers=H).status_code == 200
 
 
+def test_no_audio_means_no_charge(monkeypatch):
+    import app.accounts as ac
+    monkeypatch.setattr(m, "MAX_SYNTH_PER_MIN", 1)
+    m.hits.clear()
+    h = {"X-API-Key": _free_key("09100000004")}
+    key_id = cu._db().execute("SELECT key_id FROM users WHERE phone=?", ("09100000004",)).fetchone()[0]
+    say = lambda text, c: c.post("/tts", json={"text": text, "voice": "en_US-test"}, headers=h).status_code
+
+    class Broken:
+        def synthesize_wav(self, *args, **kwargs):
+            raise RuntimeError("boom")
+
+    with TestClient(m.app) as c:
+        with monkeypatch.context() as mp:               # server failure: no charge, and the turn is given back
+            mp.setattr(m, "get_voice", lambda name: Broken())
+            assert say("refund after a failure", c) == 500
+        assert cu.usage_month(key_id) == (0, 0)
+        with monkeypatch.context() as mp:               # busy server: same
+            mp.setattr(m, "MAX_QUEUE", 0)
+            assert say("refund when busy", c) == 503
+        assert cu.usage_month(key_id) == (0, 0)
+        assert say("refund counts once", c) == 200
+        assert say("refused this minute", c) == 429
+        assert cu.usage_month(key_id) == (len("refund counts once"), 1)
+
+
 def test_expired_key_says_so():
     key = cu.create("short", 60, 1000, expires=time.time() + 3600)
     with TestClient(m.app) as c:
