@@ -218,8 +218,14 @@ def _encode(wav: bytes, fmt: str) -> bytes:
     return p.stdout
 
 
+# Raise this when the Farsi engine changes its sound: Farsi audio is then made again, older files stay on disk.
+FA_CACHE_VERSION = "fa-v2"
+
+
 def _cache_path(voice: str, text: str, speed: float, fmt: str, pitch: float = 0.0) -> Path:
     parts = [voice, text, round(speed, 2), fmt, MP3_BITRATE, OPUS_BITRATE] + ([round(pitch, 1)] if pitch else [])
+    if voice.startswith(("fa-", "my-")):                # built-in and cloned voices of the Farsi engine
+        parts.append(FA_CACHE_VERSION)
     key = hashlib.sha256(json.dumps(parts).encode()).hexdigest()
     return CACHE_DIR / key[:2] / f"{key}.{fmt}"
 
