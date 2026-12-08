@@ -219,7 +219,7 @@ def _encode(wav: bytes, fmt: str) -> bytes:
 
 
 # Raise this when the Farsi engine changes its sound: Farsi audio is then made again, older files stay on disk.
-FA_CACHE_VERSION = "fa-v2"
+FA_CACHE_VERSION = "fa-v3"
 
 
 def _cache_path(voice: str, text: str, speed: float, fmt: str, pitch: float = 0.0) -> Path:

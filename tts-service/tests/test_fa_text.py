@@ -27,6 +27,8 @@ def test_chunking_avoids_breaking_a_phrase():
 
 def test_phoneme_fixes():
     assert fix_phonemes("mesleye yek") == "mesle yek"
+    assert fix_phonemes("kenAreye daryA sA?atsAzi") == "kenAre daryA sAat sAzi"
+    assert fix_phonemes("sA?at Cand ?ast sA?athA") == "sAat Cand ?ast sAathA"
 
 
 def test_tighten_trims_silence():

@@ -26,11 +26,22 @@ def split_lexicon(sentence: str) -> list[tuple[str, str]]:
 # A pause right after these sounds broken: they belong to the next word. A final "e" is usually the ezafe (qeymate monAseb).
 _NO_BREAK_AFTER = {"va", "bA", "dar", "tA", "az", "bar", "yek", "?in", "?An", "har"}
 # Whole-word phoneme mistakes of the pronunciation model -> correct form.
-PH_FIXES = {"mesleye": "mesle"}
+PH_FIXES = {"mesleye": "mesle", "kenAreye": "kenAre"}
+# Word beginnings the voice model says badly although the phonemes are right (first match wins).
+# ساعت: no glottal stop; the compound «ساعت‌ساز» also needs to be read as two words.
+PH_PREFIX_FIXES = (("sA?atsAz", "sAat sAz"), ("sA?at", "sAat"))
+
+
+def _fix_word(word: str) -> str:
+    word = PH_FIXES.get(word, word)
+    for bad, good in PH_PREFIX_FIXES:
+        if word.startswith(bad):
+            return good + word[len(bad):]
+    return word
 
 
 def fix_phonemes(phonemes: str) -> str:
-    return " ".join(PH_FIXES.get(w, w) for w in phonemes.split())
+    return " ".join(_fix_word(w) for w in phonemes.split())
 
 
 def _can_break(prev: str, nxt: str) -> bool:
