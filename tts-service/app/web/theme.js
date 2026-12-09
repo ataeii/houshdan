@@ -22,6 +22,18 @@
       btn.textContent = me.phone;
       btn.setAttribute('dir', 'ltr');
       btn.href = '/text-to-speech';
+      var out = document.createElement('a');
+      out.className = 'cell out';
+      out.href = '#';
+      out.textContent = 'خروج از حساب';
+      out.style.display = 'flex';               // stays visible on phones too
+      out.addEventListener('click', function (e) {
+        e.preventDefault();
+        fetch('/auth/logout', { method: 'POST', credentials: 'same-origin' })
+          .catch(function () {})
+          .then(function () { location.reload(); });
+      });
+      btn.parentNode.insertBefore(out, btn);
     })
     .catch(function () {});
 })();

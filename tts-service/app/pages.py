@@ -165,7 +165,7 @@ except ImportError:                                     # when pages.py is impor
 PAGES.update(_courses.pages())
 
 
-THEME = '<link rel="stylesheet" href="/assets/theme.css?v=2"><script src="/assets/theme.js?v=2" defer></script>'
+THEME = '<link rel="stylesheet" href="/assets/theme.css?v=2"><script src="/assets/theme.js?v=3" defer></script>'
 
 
 def header(nav: str) -> str:
