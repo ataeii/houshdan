@@ -10,3 +10,18 @@
   document.documentElement.classList.add('js');
   items.forEach(function (el) { io.observe(el); });
 })();
+
+// Signed in? Then the "ورود / ثبت‌نام" button in the header becomes the account button (phone number).
+(function () {
+  var btn = document.querySelector('header.top .cell.go');
+  if (!btn || !window.fetch) return;
+  fetch('/auth/me', { credentials: 'same-origin', cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (me) {
+      if (!me || !me.phone) return;
+      btn.textContent = me.phone;
+      btn.setAttribute('dir', 'ltr');
+      btn.href = '/text-to-speech';
+    })
+    .catch(function () {});
+})();
